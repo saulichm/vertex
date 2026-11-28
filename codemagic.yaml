@@ -24,7 +24,9 @@ definitions:
       script: |
         set -e
         flutter analyze
-        flutter test
+        # The golden images come from Linux and do not match the text
+        # rendering of macOS; the GitHub CI compares them.
+        flutter test --exclude-tags golden
         cd packages/vertex_math
         dart pub get
         dart analyze --fatal-infos

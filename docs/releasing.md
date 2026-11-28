@@ -53,7 +53,9 @@ started manually:
 
 All of them use the same Flutter version as the GitHub CI and the Swift
 Package Manager setup of the project. The two signed workflows run `analyze`
-and the tests first and stop if they fail.
+and the tests first and stop if they fail. They leave out the golden image
+comparison: the images were rendered on Linux, and macOS draws text slightly
+differently.
 
 ### Simulator test and screenshots (`ios-screenshots`)
 

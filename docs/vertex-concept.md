@@ -1294,7 +1294,7 @@ Principle: look and core behavior stay identical. System conventions only apply 
 |-------|------|---------|-------------|
 | Math package unit | `package:test` | parser, evaluator, value arithmetic, formatting, editor operations, sampling, POIs | CI job `math` |
 | Property based | custom generator (seeded `Random`, one seed per round) | rows survive the JSON round trip; a row and `fromLinear(toLinear(row))` have the same parsed meaning; AST → row → AST is stable; editor: arbitrary op sequences never produce invalid trees/cursors, `⌫` undoes an insert, `◀`/`▶` are inverse | CI job `math`; 24 rounds of 60 to 500 cases per property (the op sequences a quarter of that); `VERTEX_PROPERTY_ROUNDS` sets the number of rounds for a longer search |
-| Golden | `matchesGoldenFile` | math rendering (fractions, nested, roots, parentheses, placeholders) in light and dark | CI job `app`; all structure types |
+| Golden | `matchesGoldenFile` | math rendering (fractions, nested, roots, parentheses, placeholders) in light and dark | CI job `app` (Linux, where the images were rendered; the macOS builds of Codemagic leave them out); all structure types |
 | Widget | `flutter_test` | typing flows (UC1–UC10), commit/errors, history interactions, layouts, accessibility | CI job `app` |
 | App unit | `flutter_test` | notifiers and the definition path, codecs and store (including damaged documents and failed writes), layout math, graph gestures (`GraphGestures` against a stand-in canvas, timeouts on the test clock) | CI job `app` |
 | Structure | `flutter_test` | layering of `lib/` (allowed imports, no cycles, no import leaving `lib/`; 10.1), state rules (10.9), the repository tree (16.1) and the dependency table (16.3) of this document | CI job `app`; `test/platform/` |

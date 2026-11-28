@@ -1,3 +1,8 @@
+// The images were rendered on Linux. Text is rasterized differently on
+// macOS, so builds there leave this file out (`--exclude-tags golden`).
+@Tags(['golden'])
+library;
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
