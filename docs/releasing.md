@@ -115,19 +115,16 @@ and both `ios_signing.bundle_identifier` entries in `codemagic.yaml`.
 
 Details: [Codemagic: iOS code signing with YAML](https://docs.codemagic.io/yaml-code-signing/signing-ios/).
 
-## Website
+## Privacy and support addresses
 
-The folder [`site/`](../site) contains the home page, the privacy page and
-the support page. The workflow
-[`pages.yaml`](../.github/workflows/pages.yaml) publishes it to GitHub Pages
-(enable it once under **Settings → Pages → Source: GitHub Actions**). The
-stores require these addresses:
+The stores require a privacy policy address and a support address. Both are
+files of this repository:
 
-- Privacy: <https://saulichm.github.io/vertex/privacy.html>
-- Support: <https://saulichm.github.io/vertex/support.html>
+- Privacy: <https://github.com/saulichm/vertex/blob/master/PRIVACY.md>
+- Support: <https://github.com/saulichm/vertex/blob/master/SUPPORT.md>
 
-The privacy page must match the page in the app; `test/site/site_test.dart`
-checks that.
+The privacy text must match the page in the app;
+`test/platform/public_docs_test.dart` checks that.
 
 The store texts and the checklists for both stores are in
 [`store-listing.md`](store-listing.md).

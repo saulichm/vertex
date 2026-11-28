@@ -1298,7 +1298,7 @@ Principle: look and core behavior stay identical. System conventions only apply 
 | Widget | `flutter_test` | typing flows (UC1–UC10), commit/errors, history interactions, layouts, accessibility | CI job `app` |
 | App unit | `flutter_test` | notifiers and the definition path, codecs and store (including damaged documents and failed writes), layout math, graph gestures (`GraphGestures` against a stand-in canvas, timeouts on the test clock) | CI job `app` |
 | Structure | `flutter_test` | layering of `lib/` (allowed imports, no cycles, no import leaving `lib/`; 10.1), state rules (10.9), the repository tree (16.1) and the dependency table (16.3) of this document | CI job `app`; `test/platform/` |
-| Platform files | `flutter_test` | Android resources and backup rules, CI configuration, scripts, store texts, website | CI job `app` |
+| Platform files | `flutter_test` | Android resources and backup rules, CI configuration, scripts, store texts, the public privacy and support texts | CI job `app` |
 | Integration | `integration_test` | start through `main()` with persistence; walkthrough calculator → history → table → graph → POI with store screenshots | manually: Codemagic workflow `ios-screenshots`, or locally on a device |
 | Performance | unit tests | sampling stays linear in the number of evaluations; no hangs | CI, as a smoke test only |
 
@@ -1712,9 +1712,9 @@ vertex/
 ├── integration_test/              (start through main(), store screenshots)
 ├── test_driver/                   (driver that saves the screenshots)
 ├── android/, ios/                 (platform projects)
-├── site/                          (website: home, privacy, support)
+├── PRIVACY.md, SUPPORT.md         (privacy and support texts for the stores)
 ├── scripts/                       (app icons, install on an Android device)
-├── .github/workflows/             (CI, website)
+├── .github/workflows/             (CI)
 ├── codemagic.yaml                 (iOS builds)
 └── pubspec.yaml
 ```

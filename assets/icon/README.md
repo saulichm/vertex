@@ -14,6 +14,5 @@ Then rebuild and reinstall the app.
 Requirements: `rsvg-convert` and ImageMagick (`magick`). The script generates
 the Android adaptive vectors including the monochrome variant for themed
 icons from Android 13 (no Android PNGs: the minimum version always uses the
-adaptive icon), all iOS icon sizes, `app_icon.png` (1024 px) and the
-website icon `site/icon.png`.
+adaptive icon), all iOS icon sizes and `app_icon.png` (1024 px).
 Android and iOS apply their own icon mask.

@@ -120,8 +120,6 @@ def main():
 
     outputs = {
         ROOT / "assets/icon/app_icon.png": 1024,
-        # Icon of the website (site/*.html).
-        ROOT / "site/icon.png": 192,
     }
     # No Android PNGs: from API 26 (the minimum) the adaptive icon is used.
     for item in json.loads((IOS / "Contents.json").read_text())["images"]:

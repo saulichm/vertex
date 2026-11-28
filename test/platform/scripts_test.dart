@@ -34,11 +34,4 @@ void main() {
     ]);
     expect((result.stdout as String).trim(), 'de.saulich.vertex');
   }, testOn: '!windows');
-
-  test('the icon script also writes the website icon', () {
-    expect(
-      File('scripts/generate_app_icons.py').readAsStringSync(),
-      contains('"site/icon.png"'),
-    );
-  });
 }

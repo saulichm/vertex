@@ -101,10 +101,9 @@ rest needs your Apple account.
 
 **Before**
 
-1. Push the repository and make it public, enable GitHub Pages (Settings →
-   Pages → Source: GitHub Actions). Check that both addresses load:
-   - Privacy: `https://saulichm.github.io/vertex/privacy.html`
-   - Support: `https://saulichm.github.io/vertex/support.html`
+1. Push the repository and make it public. Check that both addresses load:
+   - Privacy: `https://github.com/saulichm/vertex/blob/master/PRIVACY.md`
+   - Support: `https://github.com/saulichm/vertex/blob/master/SUPPORT.md`
 2. Start `ios-screenshots` in Codemagic. Look at the screenshots from the
    artifacts before you upload them.
 3. `ios-adhoc` or TestFlight: check on a real iPhone what the simulator does
@@ -121,8 +120,8 @@ rest needs your Apple account.
 | Primary language | English (the only language) |
 | Category | Utilities, secondary category Education |
 | Price | free |
-| Privacy policy URL | `https://saulichm.github.io/vertex/privacy.html` |
-| Support URL | `https://saulichm.github.io/vertex/support.html` |
+| Privacy policy URL | `https://github.com/saulichm/vertex/blob/master/PRIVACY.md` |
+| Support URL | `https://github.com/saulichm/vertex/blob/master/SUPPORT.md` |
 | Copyright | `2026 Maximilian Saulich` |
 | Screenshots | iPhone 6.9 inch and iPad 13 inch from `ios-screenshots` |
 
@@ -175,7 +174,7 @@ help before you rely on them.
   access is granted (last known: 12 testers for 14 days). Plan this time.
 - **Data safety form:** "No data collected" and "No data shared". Backups by
   the operating system are not collection by the developer.
-- **Privacy policy:** `https://saulichm.github.io/vertex/privacy.html`.
+- **Privacy policy:** `https://github.com/saulichm/vertex/blob/master/PRIVACY.md`.
 - **App content:** no ads, content rating questionnaire, target audience,
   no special permissions (the release build only requests `VIBRATE`).
 - **Target API level:** Play requires a recent target API for new apps. It

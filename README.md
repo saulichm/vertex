@@ -61,7 +61,9 @@ are made.
 ## Feedback
 
 Found a bug or missing a function? Open an
-[issue](https://github.com/saulichm/vertex/issues).
+[issue](https://github.com/saulichm/vertex/issues). More under
+[help and contact](SUPPORT.md); what the app stores is in the
+[privacy text](PRIVACY.md).
 
 ## License
 
