@@ -31,9 +31,12 @@
 
 ## Get Vertex
 
-The App Store release is in preparation, Google Play follows. Until then you
-can build the app from source. Vertex runs on iOS 16 and Android 8.0 or
-later.
+- **Android** (8.0 or later): download the APK from the
+  [latest release](https://github.com/saulichm/vertex/releases/latest).
+  Google Play follows.
+- **iOS** (16 or later): the App Store release is in preparation.
+
+You can also build the app from source.
 
 ## Build from source
 
