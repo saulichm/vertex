@@ -4,9 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vertex/app/vertex_app.dart';
 import 'package:vertex/features/calculator/calculator_page.dart';
 import 'package:vertex/features/calculator/history_stream.dart';
+import 'package:vertex/features/calculator/input_zone.dart';
 import 'package:vertex/features/graph/graph_canvas.dart';
 import 'package:vertex/graph_render/graph_controller.dart';
 import 'package:vertex/keypad/vertex_keypad.dart';
+import 'package:vertex/math_editor/math_editor_view.dart';
 import 'package:vertex/state/editor_notifier.dart';
 import 'package:vertex/state/graph.dart';
 import 'package:vertex/state/workspace.dart';
@@ -30,6 +32,34 @@ Future<void> pumpApp(WidgetTester tester) async {
 
 MathRow rowOf(String chars) =>
     MathRow([for (final c in chars.split('')) CharNode(c)]);
+
+/// Types fractions inside fractions, which makes the input several lines
+/// high, and expects every key to stay where it was.
+Future<void> expectKeypadKeepsItsPlace(WidgetTester tester) async {
+  const ids = ['frac', 'sin', 'd7', 'd0', 'equals'];
+  List<Rect> keys() => [
+    for (final id in ids) tester.getRect(find.byKey(ValueKey('key:$id'))),
+  ];
+  final before = keys();
+  final input = find.byType(MathEditorView);
+  final flat = tester.getSize(input).height;
+  for (var depth = 1; depth <= 3; depth++) {
+    await tester.tap(find.byKey(const ValueKey('key:frac')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('key:d7')));
+    await tester.pump();
+    expect(keys(), before, reason: 'fraction depth $depth');
+  }
+  // The input really got higher, and stays below the history button.
+  expect(tester.getSize(input).height, greaterThan(flat + 40));
+  expect(
+    tester.getRect(input).top,
+    greaterThanOrEqualTo(
+      tester.getRect(find.textContaining('Show history')).top,
+    ),
+  );
+  expect(tester.takeException(), isNull);
+}
 
 void main() {
   group('phone in landscape (5.6)', () {
@@ -215,6 +245,11 @@ void main() {
       expect(keyHeight(tester, 'd7'), before);
     });
 
+    testWidgets('a tall input does not change the keys', (tester) async {
+      await pumpSe(tester);
+      await expectKeypadKeepsItsPlace(tester);
+    });
+
     testWidgets('the history sheet does not change the keys', (tester) async {
       await pumpSe(tester);
       final before = keyHeight(tester, 'd7');
@@ -239,7 +274,68 @@ void main() {
     });
   });
 
+  group('phone in portrait', () {
+    for (final size in const [Size(390, 844), Size(412, 915)]) {
+      testWidgets('$size: a tall input does not change the keys', (
+        tester,
+      ) async {
+        setSurface(tester, size);
+        tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+        addTearDown(tester.view.resetPadding);
+        await pumpApp(tester);
+        await expectKeypadKeepsItsPlace(tester);
+      });
+    }
+  });
+
+  // The keypad height is derived from the height of the display with a
+  // one-line calculation. If that figure were too small, the display
+  // would be scaled down; too large, and a gap would open above it.
+  group('display baseline', () {
+    for (final textScale in const [1.0, 1.3]) {
+      testWidgets('text $textScale×: the empty display fills its room', (
+        tester,
+      ) async {
+        setSurface(tester, const Size(390, 760));
+        await tester.pumpWidget(
+          ProviderScope(
+            child: VertexApp(
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(textScale)),
+                child: child!,
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        final page = tester.getRect(find.byType(CalculatorPage));
+        final input = tester.getRect(find.byType(InputZone));
+        final keypad = tester.getRect(find.byType(VertexKeypad));
+        final grip = tester.getRect(find.byKey(const ValueKey('grip')));
+        // Keys between the compact and the ideal height: the display has
+        // exactly its baseline height.
+        final key = tester.getSize(find.byKey(const ValueKey('key:d7')));
+        expect(key.height, inExclusiveRange(44, 63));
+        // Not scaled, directly below the history row (28 dp) and its
+        // margin (12 dp), and directly above the keypad.
+        expect(input.height, moreOrLessEquals(InputZone.baselineHeight));
+        expect(input.top, moreOrLessEquals(page.top + 28 + 12));
+        expect(grip.bottom, moreOrLessEquals(keypad.top));
+      });
+    }
+  });
+
   group('tablet (5.7)', () {
+    testWidgets('expanded: a tall input does not change the keys', (
+      tester,
+    ) async {
+      setSurface(tester, const Size(1280, 800));
+      await pumpApp(tester);
+      await expectKeypadKeepsItsPlace(tester);
+    });
+
     testWidgets('medium: keypad max. 560 dp, centered', (tester) async {
       setSurface(tester, const Size(700, 1000));
       await pumpApp(tester);

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +44,12 @@ final class BaseConversionPanel extends ConsumerWidget {
 
   /// Longest representation (bits) for HEX/OCT.
   static const int maxBits = 256;
+
+  /// Height of the panel for [textScaler]. It always shows every system
+  /// except the selected one, whether it is visible or not, so the
+  /// height does not depend on the value.
+  static double heightFor(TextScaler textScaler) =>
+      (bases.length - 1) * _BaseRow.heightFor(textScaler);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -126,6 +134,21 @@ final class _BaseRow extends ConsumerWidget {
   /// Digits (`null` = no value, the row stays empty).
   final String? text;
 
+  /// Line height of both texts at the standard text size.
+  static const double _lineHeight = 18;
+  static const double _digitSize = 14;
+  static const double _margin = 1;
+
+  /// Height of a row: the higher of the two lines plus the margins.
+  static double heightFor(TextScaler textScaler) {
+    final nameSize = VxType.caption.fontSize!;
+    return 2 * _margin +
+        math.max(
+          textScaler.scale(nameSize) * _lineHeight / nameSize,
+          textScaler.scale(_digitSize) * _lineHeight / _digitSize,
+        );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = VxColors.of(context);
@@ -138,8 +161,8 @@ final class _BaseRow extends ConsumerWidget {
     };
     final text = this.text;
     final style = VxType.label.copyWith(
-      fontSize: 14,
-      height: 18 / 14,
+      fontSize: _digitSize,
+      height: _lineHeight / _digitSize,
       fontFeatures: const [FontFeature.tabularFigures()],
       color: colors.text2,
     );
@@ -168,8 +191,9 @@ final class _BaseRow extends ConsumerWidget {
         behavior: HitTestBehavior.opaque,
         onTap: select,
         onLongPress: text == null ? null : copy,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 1),
+        child: Container(
+          height: heightFor(MediaQuery.textScalerOf(context)),
+          padding: const EdgeInsets.symmetric(vertical: _margin),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -183,7 +207,7 @@ final class _BaseRow extends ConsumerWidget {
                     _ => 'DEC',
                   },
                   style: VxType.caption.copyWith(
-                    height: 18 / 12,
+                    height: _lineHeight / VxType.caption.fontSize!,
                     fontWeight: FontWeight.w500,
                     color: colors.text2,
                   ),

@@ -80,7 +80,8 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
   /// The keypad has fixed dimensions from [KeypadMetrics] and sits at the
   /// bottom; the display (current calculation, input) sits directly above
   /// it, the history button at the top. Free height in between belongs
-  /// to the display ([_PortraitLayout]).
+  /// to the display ([_PortraitLayout]). What the display shows never
+  /// changes the keypad.
   Widget _portrait(VxColors colors) {
     return Builder(
       builder: (context) {
@@ -112,7 +113,7 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                    padding: _inputPadding,
                     child: InputZone(
                       key: _inputKey,
                       onTapInput: () {
@@ -138,6 +139,13 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
           delegate: _PortraitLayout(
             proportionalKeypad: proportional,
             keypadFloor: proportional ? _expandedKeypadFloor : 0,
+            displayBaseline:
+                _inputPadding.vertical +
+                InputZone.baselineHeight +
+                BaseConversionPanel.heightFor(
+                  MediaQuery.textScalerOf(context),
+                ) +
+                _Grip.height,
           ),
           children: [
             LayoutId(id: _Slot.header, child: header),
@@ -296,19 +304,30 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
 /// Distance of the keypad from the bottom edge.
 const double _keypadInset = 8;
 
+/// Margin around the input zone in portrait.
+const EdgeInsets _inputPadding = EdgeInsets.fromLTRB(16, 12, 16, 4);
+
 /// Areas of the portrait layout.
 enum _Slot { header, display, keypad }
 
 /// Portrait split (concept 9.4).
 ///
-/// History button ([_Slot.header]) and display at their natural height,
-/// the keypad at the bottom. The full keypad gets at most as much
-/// height as leaves the display at least [VxTokens.displayMinHeight],
-/// and does not grow into [VxTokens.displayPreferredHeight] as long as
-/// its keys stay at least [VxTokens.keyMinHeight] high. If the height
-/// is not enough for keys of [VxTokens.keyCompactHeight] (small
-/// phones), the display is shrunk down to its minimum height. The
-/// button is at the top and the display directly above the keypad.
+/// History button ([_Slot.header]) at the top, the keypad at the
+/// bottom, the display directly above the keypad.
+///
+/// The keypad height follows from the page size and [displayBaseline]
+/// alone, never from what the display shows: typing must not move or
+/// resize the keys. The full keypad gets at most as much height as
+/// leaves the display its baseline and at least
+/// [VxTokens.displayMinHeight], and does not grow into
+/// [VxTokens.displayPreferredHeight] as long as its keys stay at least
+/// [VxTokens.keyMinHeight] high. If the height is not enough for keys
+/// of [VxTokens.keyCompactHeight] (small phones), the display gives up
+/// height down to its minimum.
+///
+/// The display gets the height the keypad leaves. A display higher than
+/// its baseline (a fraction in the input) first grows into the free
+/// space below the button and is scaled down beyond that.
 ///
 /// [proportionalKeypad] (expanded) fills the free space with
 /// proportional rows. The display always leaves it [keypadFloor].
@@ -316,6 +335,7 @@ final class _PortraitLayout extends MultiChildLayoutDelegate {
   _PortraitLayout({
     required this.proportionalKeypad,
     required this.keypadFloor,
+    required this.displayBaseline,
   });
 
   /// Keypad with proportional rows (fills the assigned height).
@@ -323,6 +343,9 @@ final class _PortraitLayout extends MultiChildLayoutDelegate {
 
   /// Height the display leaves to the keypad in any case.
   final double keypadFloor;
+
+  /// Height of the display while every calculation fits its line.
+  final double displayBaseline;
 
   /// Part of the history toggle's tap area that overlaps the display
   /// (the row is 28 dp high, the tap area 44 dp).
@@ -340,34 +363,33 @@ final class _PortraitLayout extends MultiChildLayoutDelegate {
     // taking height from it.
     final headerHeight =
         layoutChild(_Slot.header, upTo(size.height)).height - toggleOverlap;
-    // Small phones: the display gives up height (it scales) until the
-    // keys reach [VxTokens.keyCompactHeight], but together with the
-    // toggle it keeps [VxTokens.displayMinHeight].
-    final compactKeypad =
-        KeypadMetrics.heightFor(VxTokens.keyCompactHeight) + _keypadInset;
-    final display = layoutChild(
-      _Slot.display,
-      upTo(
-        proportionalKeypad
-            ? size.height - headerHeight - keypadFloor
-            : math.max(
-                size.height - headerHeight - compactKeypad,
-                VxTokens.displayMinHeight - headerHeight,
-              ),
-      ),
-    );
-    final above = headerHeight + display.height;
     final double keypadHeight;
     if (proportionalKeypad) {
-      final free = math.max(0.0, size.height - above);
-      keypadHeight = free;
+      // The display claims its baseline, the keypad everything else.
+      final room = math.min(
+        displayBaseline,
+        math.max(0.0, size.height - headerHeight - keypadFloor),
+      );
+      keypadHeight = math.max(0.0, size.height - headerHeight - room);
       layoutChild(
         _Slot.keypad,
         BoxConstraints.tight(Size(size.width, keypadHeight)),
       );
     } else {
-      // Hard limit: display content and minimum heights.
-      final reserved = math.max(above, VxTokens.displayMinHeight);
+      // Small phones: the display gives up height (it scales) until the
+      // keys reach [VxTokens.keyCompactHeight], but together with the
+      // toggle it keeps [VxTokens.displayMinHeight].
+      final compactKeypad =
+          KeypadMetrics.heightFor(VxTokens.keyCompactHeight) + _keypadInset;
+      final room = math.min(
+        displayBaseline,
+        math.max(
+          size.height - headerHeight - compactKeypad,
+          VxTokens.displayMinHeight - headerHeight,
+        ),
+      );
+      // Hard limit: display baseline and minimum heights.
+      final reserved = math.max(headerHeight + room, VxTokens.displayMinHeight);
       // Soft limit: preferred display height, as long as u ≥ minimum.
       final preferred = math.max(
         size.height - VxTokens.displayPreferredHeight,
@@ -378,6 +400,10 @@ final class _PortraitLayout extends MultiChildLayoutDelegate {
         upTo(math.min(size.height - reserved, preferred)),
       ).height;
     }
+    final display = layoutChild(
+      _Slot.display,
+      upTo(size.height - headerHeight - keypadHeight),
+    );
     positionChild(_Slot.header, Offset.zero);
     final keypadTop = size.height - keypadHeight;
     positionChild(_Slot.display, Offset(0, keypadTop - display.height));
@@ -387,7 +413,8 @@ final class _PortraitLayout extends MultiChildLayoutDelegate {
   @override
   bool shouldRelayout(_PortraitLayout oldDelegate) =>
       oldDelegate.proportionalKeypad != proportionalKeypad ||
-      oldDelegate.keypadFloor != keypadFloor;
+      oldDelegate.keypadFloor != keypadFloor ||
+      oldDelegate.displayBaseline != displayBaseline;
 }
 
 /// Narrow history button above the input.
@@ -465,6 +492,9 @@ final class _Grip extends StatefulWidget {
     required this.onExpand,
   });
 
+  /// Height of the handle row.
+  static const double height = 20;
+
   final bool collapsed;
   final VoidCallback onCollapse;
   final VoidCallback onExpand;
@@ -497,7 +527,7 @@ final class _GripState extends State<_Grip> {
       },
       child: AnimatedContainer(
         duration: VxMotion.fast,
-        height: 20,
+        height: _Grip.height,
         alignment: Alignment.center,
         child: Container(
           width: 48,

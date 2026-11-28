@@ -22,6 +22,16 @@ final class InputZone extends ConsumerWidget {
   const InputZone({super.key, this.onTapInput});
   final VoidCallback? onTapInput;
 
+  /// Line for error messages and definition hints.
+  static const double _hintHeight =
+      VxTokens.functionPreviewHeight - VxTokens.displayLineMinHeight;
+
+  /// Height in every state as long as the calculation fits its line:
+  /// input or calculation, result or graph preview, hint. Only an
+  /// expression higher than its line (fractions, roots) goes beyond it.
+  static const double baselineHeight =
+      2 * VxTokens.displayLineMinHeight + _hintHeight;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = VxColors.of(context);
@@ -81,7 +91,7 @@ final class InputZone extends ConsumerWidget {
         // Error messages and definition hints do not change the display height.
         if (functionInput == null && !currentFunction)
           SizedBox(
-            height: 28,
+            height: _hintHeight,
             child: Align(alignment: Alignment.centerLeft, child: hint),
           ),
       ],
