@@ -61,6 +61,12 @@ abstract final class VxTokens {
   /// [keyMinHeight]).
   static const double displayPreferredHeight = 240;
 
+  /// Room above the display for calculations higher than their lines
+  /// (fractions, also in the numerator and denominator of a fraction):
+  /// they grow into it and nothing below them moves. The keypad leaves
+  /// it free as long as its keys stay at least [keyMinHeight] high.
+  static const double displayHeadroom = 40;
+
   static const double segmentWidth = 220;
   static const double segmentHeight = 32;
 

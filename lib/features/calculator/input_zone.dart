@@ -19,18 +19,20 @@ import 'history_stream.dart';
 /// Shared display for input and confirmed calculation.
 /// The result only appears after = on a reserved second line.
 final class InputZone extends ConsumerWidget {
-  const InputZone({super.key, this.onTapInput});
-  final VoidCallback? onTapInput;
+  const InputZone({super.key});
 
   /// Line for error messages and definition hints.
   static const double _hintHeight =
       VxTokens.functionPreviewHeight - VxTokens.displayLineMinHeight;
 
-  /// Height in every state as long as the calculation fits its line:
-  /// input or calculation, result or graph preview, hint. Only an
-  /// expression higher than its line (fractions, roots) goes beyond it.
-  static const double baselineHeight =
-      2 * VxTokens.displayLineMinHeight + _hintHeight;
+  /// Line of the calculation plus line of the result.
+  static const double _linesHeight = 2 * VxTokens.displayLineMinHeight;
+
+  /// Height in every state as long as the calculation fits: input or
+  /// calculation, result or graph preview, hint. A high input (fraction)
+  /// first takes the room of the lines that are empty; only what does
+  /// not fit there makes the zone higher.
+  static const double baselineHeight = _linesHeight + _hintHeight;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -64,39 +66,64 @@ final class InputZone extends ConsumerWidget {
             ),
             _ => const SizedBox.shrink(),
           };
+    final hintLine = SizedBox(
+      height: _hintHeight,
+      child: Align(alignment: Alignment.centerLeft, child: hint),
+    );
+    final List<Widget> children;
+    if (current != null && empty) {
+      children = [
+        if (currentFunction)
+          const CurrentCalcDisplay()
+        // Without a message the calculation may use the hint line too.
+        else if (error == null)
+          const _Reserved(height: baselineHeight, child: CurrentCalcDisplay())
+        else ...[
+          const _Reserved(height: _linesHeight, child: CurrentCalcDisplay()),
+          hintLine,
+        ],
+      ];
+    } else {
+      final input = ConstrainedBox(
+        constraints: const BoxConstraints(
+          minHeight: VxTokens.displayLineMinHeight,
+        ),
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: MathEditorView(rightAligned: true, shrinkToFit: false),
+        ),
+      );
+      children = functionInput != null
+          ? [input, FunctionCard(body: functionInput, preview: true)]
+          // The result line is empty while typing: a high input
+          // (fraction) grows into it instead of making the display
+          // higher.
+          : [_Reserved(height: _linesHeight, child: input), hintLine];
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (current != null && empty)
-          const CurrentCalcDisplay()
-        else ...[
-          ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: VxTokens.displayLineMinHeight,
-            ),
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: MathEditorView(
-                onTap: onTapInput,
-                rightAligned: true,
-                shrinkToFit: false,
-              ),
-            ),
-          ),
-          if (functionInput != null)
-            FunctionCard(body: functionInput, preview: true)
-          else
-            const SizedBox(height: VxTokens.displayLineMinHeight),
-        ],
-        // Error messages and definition hints do not change the display height.
-        if (functionInput == null && !currentFunction)
-          SizedBox(
-            height: _hintHeight,
-            child: Align(alignment: Alignment.centerLeft, child: hint),
-          ),
-      ],
+      children: children,
     );
   }
+}
+
+/// Keeps [height] for [child] at the top; only a higher [child] makes it
+/// higher.
+final class _Reserved extends StatelessWidget {
+  const _Reserved({required this.height, required this.child});
+
+  final double height;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(minHeight: height),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [child],
+    ),
+  );
 }
 
 /// Error message below the input (error color, 15 pt, concept 6.5).

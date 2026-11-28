@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vertex/app/vertex_app.dart';
+import 'package:vertex/design/tokens.dart';
 import 'package:vertex/features/calculator/calculator_page.dart';
 import 'package:vertex/features/calculator/history_stream.dart';
 import 'package:vertex/features/calculator/input_zone.dart';
@@ -290,13 +291,14 @@ void main() {
 
   // The keypad height is derived from the height of the display with a
   // one-line calculation. If that figure were too small, the display
-  // would be scaled down; too large, and a gap would open above it.
+  // would be scaled down; too large, and the gap above it would be more
+  // than the headroom.
   group('display baseline', () {
     for (final textScale in const [1.0, 1.3]) {
       testWidgets('text $textScale×: the empty display fills its room', (
         tester,
       ) async {
-        setSurface(tester, const Size(390, 760));
+        setSurface(tester, const Size(390, 800));
         await tester.pumpWidget(
           ProviderScope(
             child: VertexApp(
@@ -312,19 +314,102 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
         final page = tester.getRect(find.byType(CalculatorPage));
         final input = tester.getRect(find.byType(InputZone));
-        final keypad = tester.getRect(find.byType(VertexKeypad));
-        final grip = tester.getRect(find.byKey(const ValueKey('grip')));
         // Keys between the compact and the ideal height: the display has
         // exactly its baseline height.
         final key = tester.getSize(find.byKey(const ValueKey('key:d7')));
-        expect(key.height, inExclusiveRange(44, 63));
-        // Not scaled, directly below the history row (28 dp) and its
-        // margin (12 dp), and directly above the keypad.
+        expect(key.height, inExclusiveRange(52, 63));
+        // Not scaled, and below the history row (28 dp), the headroom and
+        // its margin (12 dp): the display ends at the keypad, so a wrong
+        // baseline would move the input.
         expect(input.height, moreOrLessEquals(InputZone.baselineHeight));
-        expect(input.top, moreOrLessEquals(page.top + 28 + 12));
-        expect(grip.bottom, moreOrLessEquals(keypad.top));
+        expect(
+          input.top,
+          moreOrLessEquals(page.top + 28 + VxTokens.displayHeadroom + 12),
+        );
       });
     }
+  });
+
+  // Phones without spare height (here the size of a POCO F2 Pro with a
+  // navigation bar): a fraction used to shrink the whole display.
+  group('fractions fit the display', () {
+    Future<void> tap(WidgetTester tester, List<String> ids) async {
+      for (final id in ids) {
+        await tester.tap(find.byKey(ValueKey('key:$id')));
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 600));
+    }
+
+    // The keys, and the width of the input zone: a display that was
+    // scaled down would be narrower.
+    List<Object> below(WidgetTester tester) => [
+      tester.getRect(find.byType(InputZone)).width,
+      for (final id in ['shift', 'd7', 'equals'])
+        tester.getRect(find.byKey(ValueKey('key:$id'))),
+    ];
+
+    Future<void> pumpTightPhone(WidgetTester tester) async {
+      setSurface(tester, const Size(393, 873));
+      tester.view.padding = const FakeViewPadding(top: 35, bottom: 48);
+      addTearDown(tester.view.resetPadding);
+      await pumpApp(tester);
+      // No spare height: the keys are smaller than the width allows.
+      final key = tester.getSize(find.byKey(const ValueKey('key:d7')));
+      expect(key.height, lessThan(63));
+    }
+
+    const inputs = <String, List<String>>{
+      'a fraction': ['frac', 'd7', 'right', 'd2'],
+      'a fraction of fractions': [
+        'frac', 'frac', 'd7', 'right', 'd2', 'right', 'right', //
+        'frac', 'd7', 'right', 'd2',
+      ],
+      'the root of a fraction': ['root', 'frac', 'd7', 'right', 'd2'],
+      'a function with a fraction': ['frac', 'd1', 'right', 'x'],
+    };
+    for (final MapEntry(key: name, value: ids) in inputs.entries) {
+      testWidgets('$name moves nothing', (tester) async {
+        await pumpTightPhone(tester);
+        final before = below(tester);
+        await tap(tester, ids);
+        expect(
+          tester.getSize(find.byType(MathEditorView)).height,
+          greaterThan(70),
+        );
+        expect(below(tester), before, reason: 'typed');
+        await tap(tester, ['equals']);
+        expect(find.byKey(const ValueKey('currentCalc')), findsOneWidget);
+        expect(below(tester), before, reason: 'after =');
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    // There the conversion needs its room: the input zone grows upwards
+    // into the headroom and leaves the rows where they are.
+    testWidgets('a fraction on the Bases page moves nothing', (tester) async {
+      await pumpTightPhone(tester);
+      await tester.tap(find.text('Bases'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      final panel = find.byKey(const ValueKey('basePanel'));
+      expect(panel, findsOneWidget);
+      final before = [tester.getRect(panel), ...below(tester)];
+      containerOf(tester)
+          .read(calculatorEditorProvider.notifier)
+          .replaceInput(
+            MathRow([
+              FractionNode(numerator: rowOf('7'), denominator: rowOf('2')),
+            ]),
+          );
+      await tester.pump();
+      expect(
+        tester.getSize(find.byType(MathEditorView)).height,
+        greaterThan(70),
+      );
+      expect([tester.getRect(panel), ...below(tester)], before);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('tablet (5.7)', () {

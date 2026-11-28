@@ -82,7 +82,7 @@ final class VxColors {
   /// surface and ≥ 3:1 on pressed keys.
   final Color keyShift;
 
-  /// Drag handles (sheet grip, keypad grip): ≥ 3:1 on `bg` and
+  /// Drag handles (sheet grip): ≥ 3:1 on `bg` and
   /// [surface1] (graphical object, WCAG 1.4.11).
   final Color handle;
 

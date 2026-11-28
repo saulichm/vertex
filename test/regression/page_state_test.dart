@@ -29,15 +29,6 @@ void main() {
     await pumpApp(tester);
     final calc0 = calc(tester);
     final graph0 = graph(tester);
-    // State of the calculator page: the keypad is collapsed.
-    final grip = await tester.startGesture(
-      tester.getCenter(find.byKey(const ValueKey('grip'))),
-    );
-    await grip.moveBy(const Offset(0, 30));
-    await grip.up();
-    await tester.pump();
-    expect(find.byKey(const ValueKey('key:d1')), findsNothing);
-
     await tester.tap(find.text('Graph'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
@@ -52,7 +43,6 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(calc(tester), same(calc0));
     expect(graph(tester), same(graph0));
-    expect(find.byKey(const ValueKey('key:d1')), findsNothing);
   });
 
   testWidgets('a layout change keeps both page states', (tester) async {

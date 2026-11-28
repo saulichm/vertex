@@ -167,7 +167,7 @@ All dimensions refer to a reference device of 390 × 844 dp (portrait).
 │                       sin(30°) + 2▏      │ Calculation (32pt)
 │                                          │ Result line: only after =
 │                                          │ Fixed space for HEX/OCT/BIN
-├──────────── ═══ ─────────────────────────┤ Handle (collapse/expand keypad)
+├──────────────────────────────────────────┤
 │ SHIFT ◀ ▶     Basic  Bases  More      ↶  │ Toolbar 44dp (SHIFT fixed)
 │ a b/c ⁿ√x x³   10ˣ  logₙ  eˣ             │ (gold: second function)
 │ □/□  √x   x²   xⁿ   log   ln             │ Function deck
@@ -200,7 +200,7 @@ All dimensions refer to a reference device of 390 × 844 dp (portrait).
 
 **Keypad**: see chapter 6.
 
-**Collapsing the keypad**: dragging the handle down collapses the keypad to the toolbar. A tap on the input row, a drag of the handle upward or a tap on a page of the function deck expands it again.
+**The keypad is always visible**: it cannot be collapsed, and there is no handle between display and keypad.
 
 ### 5.2 Graph
 
@@ -750,7 +750,7 @@ Without a selection no POIs are visible, so the graph stays calm.
 | `text2` | `#9AA0A9` | Expressions in the history, preview |
 | `text3` | `#5D636C` | Hints, disabled labels, the example rows of the empty history |
 | `keyPlaceholder` | `#848A94` | Empty slots (`□`) and ghost parentheses, in formulas and key labels (≥ 3:1 on `bg` and all key surfaces) |
-| `handle` | `#6C727B` | Drag handles of sheets and keypad |
+| `handle` | `#6C727B` | Drag handles of sheets |
 | `keyShift` | `#D9A93E` | Second-function labels (SHIFT), gold like the print on a school calculator (≥ 4.5:1 on `deckKey`) |
 | `signal` | `#8B9BFF` | Cursor, active slot, focus, selection (16 % fill) |
 | `commit` | `#F1F2F4` | `=` key (surface) |
@@ -835,7 +835,7 @@ For system text sizes (Dynamic Type / font scale): UI texts scale up to 1.3×, p
 - **Margins:** 16 dp for pages and lists, 12 dp beside the keypad.
 - **Key gap:** 8 dp horizontally and vertically, in every layout.
 - **Key dimensions from one unit u:** u is the main field key height = key width × 0.95, limited to 52–72 dp (reference device: ≈ 63 dp, almost square). Deck keys are 0.75 u high, the deck area always three rows. The keypad therefore has a fixed height, sits at the bottom and changes neither when the page changes nor through the display content. Surplus height goes to the display, never to the keys.
-- **Display:** history button at the top, current calculation and input directly above the keypad; the space in between stays free. An input higher than its line (a fraction inside a fraction) grows into that space; if there is none, the display is scaled down and the keys stay as they are. The keys only grow as far as the display keeps at least 240 dp (room for the current calculation and input), as long as u does not fall below 52 dp.
+- **Display:** history button at the top, current calculation and input directly above the keypad; the space in between stays free. Calculations higher than their line (fractions, also in the numerator and denominator of a fraction) move nothing below them: they first take the room of the lines that are empty (the result line while typing, the conversion rows while they are hidden) and then 40 dp of headroom that the keypad leaves free above the display as long as u stays at least 52 dp. Only beyond that the display is scaled down; the keys always stay as they are. The keys only grow as far as the display keeps at least 240 dp (room for the current calculation and input), as long as u does not fall below 52 dp.
 - **Small phones:** if the height is not enough for keys of 44 dp, the display is shrunk until it reaches its minimum size (see below).
 - **Visible history (landscape):** the left column splits its height equally between history and current calculation; the keypad on the right stays fully usable.
 - **Minimum size of the input zone:** display (history button + input) at least 180 dp; if the height is not enough, u shrinks. In the expanded layout the landscape deck fills the available keypad height with proportional rows.

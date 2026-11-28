@@ -382,22 +382,6 @@ void main() {
     });
   });
 
-  group('collapse', () {
-    testWidgets('handle collapses, tap on the input expands', (tester) async {
-      await pumpCalc(tester);
-      final grip = tester.getCenter(find.byKey(const ValueKey('grip')));
-      final down = await tester.startGesture(grip);
-      await down.moveBy(const Offset(0, 30));
-      await down.up();
-      await tester.pump();
-      expect(key('d1'), findsNothing);
-      expect(find.text('More'), findsOneWidget);
-      await tester.tap(find.byType(MathEditorView));
-      await tester.pump();
-      expect(key('d1'), findsOneWidget);
-    });
-  });
-
   group('examples', () {
     testWidgets('tap loads an example into the input', (tester) async {
       await pumpCalc(tester);

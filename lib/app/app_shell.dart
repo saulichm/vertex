@@ -41,7 +41,7 @@ class _AppShellState extends ConsumerState<AppShell>
   // Both pages carry a global key: the tab transition and the switch
   // between the phone and the two-column layout move them to other
   // parents, and only a global key keeps their state (history open,
-  // keypad collapsed, scroll position, canvas) across such a move.
+  // scroll position, canvas) across such a move.
   final List<Widget> _pages = [
     KeyedSubtree(
       key: GlobalKey(debugLabel: 'calculatorPage'),

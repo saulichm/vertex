@@ -7,7 +7,6 @@ import 'package:vertex/features/calculator/history_stream.dart';
 import 'package:vertex/features/library/definition_detail.dart';
 import 'package:vertex/features/library/library_sheet.dart';
 import 'package:vertex/features/settings/settings_page.dart';
-import 'package:vertex/keypad/vertex_keypad.dart';
 import 'package:vertex/state/definitions.dart';
 import 'package:vertex/state/editor_events.dart';
 import 'package:vertex/state/editor_notifier.dart';
@@ -157,24 +156,6 @@ void main() {
       container.read(calculatorEditorProvider).root.isEmpty,
       isTrue,
       reason: 'no undo back to the old input',
-    );
-  });
-
-  testWidgets('a slow drag on the grip collapses the keypad', (tester) async {
-    await pumpApp(tester);
-    final before = tester.getSize(find.byType(VertexKeypad).first).height;
-    final gesture = await tester.startGesture(
-      tester.getCenter(find.byKey(const ValueKey('grip'))),
-    );
-    for (var i = 0; i < 30; i++) {
-      await gesture.moveBy(const Offset(0, 2));
-      await tester.pump(const Duration(milliseconds: 16));
-    }
-    await gesture.up();
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(
-      tester.getSize(find.byType(VertexKeypad).first).height,
-      lessThan(before / 2),
     );
   });
 

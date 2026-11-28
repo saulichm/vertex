@@ -174,30 +174,21 @@ class _KeypadPresenceState extends ConsumerState<_KeypadPresence> {
 /// deck and disables `Ans`. Its keys type into [target], the editor of
 /// the host ([EditorScope]). At most 560 dp wide, centered. The full
 /// keypad only takes its height from [KeypadMetrics] and sits at the
-/// bottom; surplus height stays free above it. Collapsed ([collapsed]),
-/// only the toolbar remains (concept 5.1).
+/// bottom; surplus height stays free above it.
 final class VertexKeypad extends ConsumerWidget {
   /// Full keypad.
-  const VertexKeypad.full({
-    super.key,
-    this.target = EditorTarget.calculator,
-    this.collapsed = false,
-    this.onSelectDeck,
-  }) : variant = KeypadVariant.full,
-       onConfirm = null;
+  const VertexKeypad.full({super.key, this.target = EditorTarget.calculator})
+    : variant = KeypadVariant.full,
+      onConfirm = null;
 
   /// Numeric variant (M7: table, graph range).
   const VertexKeypad.numeric({super.key, required this.target, this.onConfirm})
-    : variant = KeypadVariant.numeric,
-      collapsed = false,
-      onSelectDeck = null;
+    : variant = KeypadVariant.numeric;
 
   /// Landscape variant (concept 5.6, also expanded 5.7).
   const VertexKeypad.landscape({
     super.key,
     this.target = EditorTarget.calculator,
-    this.collapsed = false,
-    this.onSelectDeck,
   }) : variant = KeypadVariant.landscape,
        onConfirm = null;
 
@@ -206,12 +197,6 @@ final class VertexKeypad extends ConsumerWidget {
 
   /// Editor that the keys type into.
   final EditorTarget target;
-
-  /// Collapsed: toolbar only (full variant).
-  final bool collapsed;
-
-  /// Function page selected (the host expands a collapsed keypad).
-  final VoidCallback? onSelectDeck;
 
   /// Confirm of the numeric variant (`✓`).
   final VoidCallback? onConfirm;
@@ -254,10 +239,7 @@ final class VertexKeypad extends ConsumerWidget {
         editing: full,
         // Landscape: Std is fixed at the top, tabs only switch the bottom.
         tabs: landscape ? const [DeckPage.sys, DeckPage.more] : DeckPage.values,
-        onPage: (p) {
-          ref.read(deckPageProvider.notifier).show(p.index);
-          onSelectDeck?.call();
-        },
+        onPage: (p) => ref.read(deckPageProvider.notifier).show(p.index),
       ),
     );
     if (landscape) return _landscape(ref, toolbar, page, rows);
@@ -282,20 +264,18 @@ final class VertexKeypad extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     toolbar,
-                    if (!collapsed) ...[
-                      const SizedBox(height: VxTokens.keyGap),
-                      FunctionDeck(
-                        page: page,
-                        rowHeight: metrics.deckRowHeight,
-                        onPage: (p) =>
-                            ref.read(deckPageProvider.notifier).show(p.index),
-                      ),
-                      const SizedBox(height: VxTokens.keyGap),
-                      SizedBox(
-                        height: metrics.mainFieldHeight,
-                        child: _mainField(ref, rows),
-                      ),
-                    ],
+                    const SizedBox(height: VxTokens.keyGap),
+                    FunctionDeck(
+                      page: page,
+                      rowHeight: metrics.deckRowHeight,
+                      onPage: (p) =>
+                          ref.read(deckPageProvider.notifier).show(p.index),
+                    ),
+                    const SizedBox(height: VxTokens.keyGap),
+                    SizedBox(
+                      height: metrics.mainFieldHeight,
+                      child: _mainField(ref, rows),
+                    ),
                   ],
                 ),
               ),
@@ -337,12 +317,6 @@ final class VertexKeypad extends ConsumerWidget {
     DeckPage page,
     List<List<KeySpec>> rows,
   ) {
-    if (collapsed) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: VxTokens.space12),
-        child: toolbar,
-      );
-    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: VxTokens.space12),
       child: Column(

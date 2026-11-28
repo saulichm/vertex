@@ -9,7 +9,6 @@ import 'package:vertex_math/vertex_math.dart';
 import '../../design/breakpoints.dart';
 import '../../design/colors.dart';
 import '../../design/haptics.dart';
-import '../../design/motion.dart';
 import '../../design/region.dart';
 import '../../design/tokens.dart';
 import '../../design/typography.dart';
@@ -28,10 +27,9 @@ import 'input_zone.dart';
 
 /// Main calculator screen (concept 5.1).
 ///
-/// History button at the top, input zone, handle, keypad. The history
-/// opens as a sheet; only the phone in landscape shows it in place, in
-/// the column beside the keypad. The handle collapses the keypad to the
-/// toolbar; a tap on the input zone expands it again.
+/// History button at the top, input zone, keypad. The history opens as
+/// a sheet; only the phone in landscape shows it in place, in the column
+/// beside the keypad. The keypad is always visible.
 final class CalculatorPage extends ConsumerStatefulWidget {
   /// Creates the calculator area.
   const CalculatorPage({super.key});
@@ -42,7 +40,6 @@ final class CalculatorPage extends ConsumerStatefulWidget {
 
 final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
   final GlobalKey _inputKey = GlobalKey();
-  bool _collapsed = false;
 
   /// History visible beside the keypad (phone in landscape only).
   bool _historyVisible = false;
@@ -75,7 +72,7 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     );
   }
 
-  /// Portrait: history button, input, handle, keypad.
+  /// Portrait: history button, input, keypad.
   ///
   /// The keypad has fixed dimensions from [KeypadMetrics] and sits at the
   /// bottom; the display (current calculation, input) sits directly above
@@ -83,6 +80,7 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
   /// to the display ([_PortraitLayout]). What the display shows never
   /// changes the keypad.
   Widget _portrait(VxColors colors) {
+    final basePanel = ref.watch(basePanelVisibleProvider);
     return Builder(
       builder: (context) {
         // Expanded: narrow calculator segment (420–480 dp) with the
@@ -90,18 +88,16 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
         // fixed heights so flat expanded areas fit as well.
         final expanded = useExpandedLayout(context);
         final keypad = expanded
-            ? VertexKeypad.landscape(
-                collapsed: _collapsed,
-                onSelectDeck: _showFunctions,
-              )
-            : VertexKeypad.full(
-                collapsed: _collapsed,
-                onSelectDeck: _showFunctions,
-              );
+            ? const VertexKeypad.landscape()
+            : const VertexKeypad.full();
         final header = _HistoryToggle(
           expanded: false,
           hitHeight: _HistoryToggle.height + _PortraitLayout.toggleOverlap,
           onTap: () => showHistorySheet(context),
+        );
+        final inputHeight = _inputPadding.vertical + InputZone.baselineHeight;
+        final panelHeight = BaseConversionPanel.heightFor(
+          MediaQuery.textScalerOf(context),
         );
         final display = LayoutBuilder(
           builder: (context, constraints) => FittedBox(
@@ -112,40 +108,35 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Padding(
-                    padding: _inputPadding,
-                    child: InputZone(
-                      key: _inputKey,
-                      onTapInput: () {
-                        if (_collapsed) setState(() => _collapsed = false);
-                      },
+                  // The conversion keeps its room while it is hidden, so
+                  // the keys do not move when the page changes. Until
+                  // then a high input (fraction) grows into that room.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: basePanel ? 0 : inputHeight + panelHeight,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: _inputPadding,
+                          child: InputZone(key: _inputKey),
+                        ),
+                        if (basePanel) const BaseConversionPanel(),
+                      ],
                     ),
                   ),
-                  const BaseConversionPanel(),
-                  _Grip(
-                    key: const ValueKey('grip'),
-                    collapsed: _collapsed,
-                    onCollapse: () => setState(() => _collapsed = true),
-                    onExpand: () => setState(() => _collapsed = false),
-                  ),
+                  const SizedBox(height: _displayGap),
                 ],
               ),
             ),
           ),
         );
-        // Collapsed, only the toolbar remains (natural height).
-        final proportional = expanded && !_collapsed;
         return CustomMultiChildLayout(
           delegate: _PortraitLayout(
-            proportionalKeypad: proportional,
-            keypadFloor: proportional ? _expandedKeypadFloor : 0,
-            displayBaseline:
-                _inputPadding.vertical +
-                InputZone.baselineHeight +
-                BaseConversionPanel.heightFor(
-                  MediaQuery.textScalerOf(context),
-                ) +
-                _Grip.height,
+            proportionalKeypad: expanded,
+            keypadFloor: expanded ? _expandedKeypadFloor : 0,
+            displayBaseline: inputHeight + panelHeight + _displayGap,
           ),
           children: [
             LayoutId(id: _Slot.header, child: header),
@@ -163,9 +154,6 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     );
   }
 
-  /// Show the selected function page at full size again.
-  void _showFunctions() => setState(() => _collapsed = false);
-
   /// Expanded keypad with (almost) empty rows: margin, toolbar, gaps and
   /// the deck gaps, which need their share at deck : main field =
   /// [LandscapeDeck.rows] : 4, plus 2 dp per deck row. Less would
@@ -179,7 +167,7 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
           LandscapeDeck.rows;
 
   /// Landscape (concept 5.6): display on the left (40 %), keypad with
-  /// the extended deck on the right. No handle (keypad always visible).
+  /// the extended deck on the right.
   Widget _landscape(VxColors colors) {
     return Row(
       children: [
@@ -210,7 +198,7 @@ final class _CalculatorPageState extends ConsumerState<CalculatorPage> {
                           ),
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                            child: InputZone(key: _inputKey, onTapInput: () {}),
+                            child: InputZone(key: _inputKey),
                           ),
                           const BaseConversionPanel(),
                         ],
@@ -307,6 +295,9 @@ const double _keypadInset = 8;
 /// Margin around the input zone in portrait.
 const EdgeInsets _inputPadding = EdgeInsets.fromLTRB(16, 12, 16, 4);
 
+/// Distance of the display from the keypad in portrait.
+const double _displayGap = VxTokens.space8;
+
 /// Areas of the portrait layout.
 enum _Slot { header, display, keypad }
 
@@ -321,13 +312,16 @@ enum _Slot { header, display, keypad }
 /// leaves the display its baseline and at least
 /// [VxTokens.displayMinHeight], and does not grow into
 /// [VxTokens.displayPreferredHeight] as long as its keys stay at least
-/// [VxTokens.keyMinHeight] high. If the height is not enough for keys
-/// of [VxTokens.keyCompactHeight] (small phones), the display gives up
+/// [VxTokens.keyMinHeight] high. Above the baseline it leaves
+/// [VxTokens.displayHeadroom] free, as far as its keys keep
+/// [VxTokens.keyMinHeight]. If the height is not enough for keys of
+/// [VxTokens.keyCompactHeight] (small phones), the display gives up
 /// height down to its minimum.
 ///
 /// The display gets the height the keypad leaves. A display higher than
-/// its baseline (a fraction in the input) first grows into the free
-/// space below the button and is scaled down beyond that.
+/// its baseline (fractions in the input) grows into the headroom below
+/// the button, so nothing moves or shrinks; only beyond that it is
+/// scaled down.
 ///
 /// [proportionalKeypad] (expanded) fills the free space with
 /// proportional rows. The display always leaves it [keypadFloor].
@@ -365,9 +359,10 @@ final class _PortraitLayout extends MultiChildLayoutDelegate {
         layoutChild(_Slot.header, upTo(size.height)).height - toggleOverlap;
     final double keypadHeight;
     if (proportionalKeypad) {
-      // The display claims its baseline, the keypad everything else.
+      // The display claims its baseline and the headroom, the keypad
+      // everything else.
       final room = math.min(
-        displayBaseline,
+        displayBaseline + VxTokens.displayHeadroom,
         math.max(0.0, size.height - headerHeight - keypadFloor),
       );
       keypadHeight = math.max(0.0, size.height - headerHeight - room);
@@ -381,19 +376,31 @@ final class _PortraitLayout extends MultiChildLayoutDelegate {
       // toggle it keeps [VxTokens.displayMinHeight].
       final compactKeypad =
           KeypadMetrics.heightFor(VxTokens.keyCompactHeight) + _keypadInset;
-      final room = math.min(
+      final baseline = math.min(
         displayBaseline,
         math.max(
           size.height - headerHeight - compactKeypad,
           VxTokens.displayMinHeight - headerHeight,
         ),
       );
-      // Hard limit: display baseline and minimum heights.
-      final reserved = math.max(headerHeight + room, VxTokens.displayMinHeight);
+      // Headroom for high calculations, as far as the keys keep their
+      // regular minimum height.
+      final regularKeypad =
+          KeypadMetrics.heightFor(VxTokens.keyMinHeight) + _keypadInset;
+      final headroom =
+          (size.height - headerHeight - displayBaseline - regularKeypad).clamp(
+            0.0,
+            VxTokens.displayHeadroom,
+          );
+      // Hard limit: display baseline with headroom and minimum heights.
+      final reserved = math.max(
+        headerHeight + baseline + headroom,
+        VxTokens.displayMinHeight,
+      );
       // Soft limit: preferred display height, as long as u ≥ minimum.
       final preferred = math.max(
         size.height - VxTokens.displayPreferredHeight,
-        KeypadMetrics.heightFor(VxTokens.keyMinHeight) + _keypadInset,
+        regularKeypad,
       );
       keypadHeight = layoutChild(
         _Slot.keypad,
@@ -473,68 +480,6 @@ final class _HistoryToggle extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Handle between input and keypad (concept 5.1).
-///
-/// Dragging down collapses, dragging up expands. The distance of the
-/// whole drag counts, so a slow drag works like a quick one.
-final class _Grip extends StatefulWidget {
-  const _Grip({
-    super.key,
-    required this.collapsed,
-    required this.onCollapse,
-    required this.onExpand,
-  });
-
-  /// Height of the handle row.
-  static const double height = 20;
-
-  final bool collapsed;
-  final VoidCallback onCollapse;
-  final VoidCallback onExpand;
-
-  @override
-  State<_Grip> createState() => _GripState();
-}
-
-final class _GripState extends State<_Grip> {
-  /// Drag distance that switches (dp).
-  static const double _threshold = 12;
-
-  double _dragged = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = VxColors.of(context);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onVerticalDragStart: (_) => _dragged = 0,
-      onVerticalDragUpdate: (details) {
-        _dragged += details.delta.dy;
-        if (_dragged > _threshold && !widget.collapsed) {
-          _dragged = 0;
-          widget.onCollapse();
-        } else if (_dragged < -_threshold && widget.collapsed) {
-          _dragged = 0;
-          widget.onExpand();
-        }
-      },
-      child: AnimatedContainer(
-        duration: VxMotion.fast,
-        height: _Grip.height,
-        alignment: Alignment.center,
-        child: Container(
-          width: 48,
-          height: 4,
-          decoration: BoxDecoration(
-            color: colors.handle,
-            borderRadius: BorderRadius.circular(2),
           ),
         ),
       ),
