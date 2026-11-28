@@ -1,0 +1,1233 @@
+{
+  "@@locale": "en",
+  "appTitle": "Vertex",
+  "@appTitle": {
+    "description": "App name"
+  },
+  "tabCalculator": "Calculator",
+  "@tabCalculator": {
+    "description": "Top-bar segment: calculator area"
+  },
+  "tabGraph": "Graph",
+  "@tabGraph": {
+    "description": "Top-bar segment: graph area"
+  },
+  "angleDeg": "DEG",
+  "@angleDeg": {
+    "description": "Angle mode chip: degrees"
+  },
+  "angleRad": "RAD",
+  "@angleRad": {
+    "description": "Angle mode chip: radians"
+  },
+  "library": "Library",
+  "@library": {
+    "description": "Top-bar button: opens the library sheet"
+  },
+  "keypadTabMore": "More",
+  "@keypadTabMore": {
+    "description": "Deck tab: more functions"
+  },
+  "errIncomplete": "Incomplete expression",
+  "@errIncomplete": {
+    "description": "Error: incomplete expression"
+  },
+  "errUnexpected": "Unexpected input",
+  "@errUnexpected": {
+    "description": "Error: unexpected token without details"
+  },
+  "errUnexpectedFound": "Unexpected: “{found}”",
+  "@errUnexpectedFound": {
+    "description": "Error: unexpected token",
+    "placeholders": {
+      "found": {
+        "type": "String"
+      }
+    }
+  },
+  "errDefLhs": "Left side must be a name or f(x)",
+  "@errDefLhs": {
+    "description": "Error: invalid definition side"
+  },
+  "errDefParam": "The parameter must be named x",
+  "@errDefParam": {
+    "description": "Error: parameter not named x"
+  },
+  "errDefBody": "Body contains reserved names",
+  "@errDefBody": {
+    "description": "Error: reserved names in definition body"
+  },
+  "errDivZero": "Division by zero",
+  "@errDivZero": {
+    "description": "Error: division by zero"
+  },
+  "errDomain": "{fn} is not defined here",
+  "@errDomain": {
+    "description": "Error: domain violated",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errDomainRoot": "{fn} of a negative number is not a real number",
+  "@errDomainRoot": {
+    "description": "Error: even root of a negative number",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errDomainPositive": "{fn} needs a positive number",
+  "@errDomainPositive": {
+    "description": "Error: natural logarithm of zero or a negative number",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errDomainLog": "{fn} needs positive numbers, base ≠ 1",
+  "@errDomainLog": {
+    "description": "Error: logarithm with a non-positive argument or an invalid base",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errDomainUnit": "{fn} needs a value from −1 to 1",
+  "@errDomainUnit": {
+    "description": "Error: arcsine or arccosine outside −1…1",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errUndefined": "{fn}({arg}) is undefined",
+  "@errUndefined": {
+    "description": "Error: point not defined",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      },
+      "arg": {
+        "type": "String"
+      }
+    }
+  },
+  "errOverflow": "Number too large",
+  "@errOverflow": {
+    "description": "Error: overflow"
+  },
+  "errUnknown": "“{name}” is not defined",
+  "@errUnknown": {
+    "description": "Error: unknown name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errFuncCall": "“{name}” needs an argument, e.g. {name}(2)",
+  "@errFuncCall": {
+    "description": "Error: function used without call",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errCircular": "Circular definition: {chain}",
+  "@errCircular": {
+    "description": "Error: circular definition",
+    "placeholders": {
+      "chain": {
+        "type": "String"
+      }
+    }
+  },
+  "errArity": "Wrong argument count for {fn}",
+  "@errArity": {
+    "description": "Error: wrong argument count",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errInteger": "{fn} needs integers",
+  "@errInteger": {
+    "description": "Error: not an integer",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errRange": "{fn}: out of range",
+  "@errRange": {
+    "description": "Error: argument out of range",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errNonzero": "{fn} must not be zero",
+  "@errNonzero": {
+    "description": "Error: argument must not be zero",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errBase": "{fn}: invalid base",
+  "@errBase": {
+    "description": "Error: invalid logarithm base",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errOrder": "{fn}: k must not exceed n",
+  "@errOrder": {
+    "description": "Error: k greater than n",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errArgOther": "{fn}: invalid argument",
+  "@errArgOther": {
+    "description": "Error: invalid argument (collective text)",
+    "placeholders": {
+      "fn": {
+        "type": "String"
+      }
+    }
+  },
+  "errReserved": "“{name}” is reserved",
+  "@errReserved": {
+    "description": "Error: reserved definition name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errRecursion": "Nesting too deep",
+  "@errRecursion": {
+    "description": "Error: recursion depth exceeded"
+  },
+  "errInputTooLong": "Input too long",
+  "@errInputTooLong": {
+    "description": "Error: pasted text exceeds the length limit"
+  },
+  "historyKindVariable": "Variable",
+  "@historyKindVariable": {
+    "description": "History: label for variable definition"
+  },
+  "historyKindFunction": "Function",
+  "@historyKindFunction": {
+    "description": "History: label for function definition"
+  },
+  "functionOfX": "Function of x",
+  "@functionOfX": {
+    "description": "History/preview: expression with free x"
+  },
+  "previewDefinesVar": "Defines {name}",
+  "@previewDefinesVar": {
+    "description": "Preview: variable definition",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "previewDefinesFunc": "Defines {name}(x)",
+  "@previewDefinesFunc": {
+    "description": "Preview: function definition",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "snackOverrideVar": "“{name}” updated (was {value})",
+  "@snackOverrideVar": {
+    "description": "Snackbar: variable overwritten",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "snackOverrideFunc": "“{name}” updated",
+  "@snackOverrideFunc": {
+    "description": "Snackbar: function overwritten",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionUndo": "Undo",
+  "@actionUndo": {
+    "description": "Snackbar action: revert change"
+  },
+  "tipSupExit": "Use ▶ to leave the exponent.",
+  "@tipSupExit": {
+    "description": "Tip: leave exponent with cursor key"
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "General: cancel"
+  },
+  "actionDelete": "Delete",
+  "@actionDelete": {
+    "description": "General: delete"
+  },
+  "actionReset": "Reset",
+  "@actionReset": {
+    "description": "Dialog: confirm reset"
+  },
+  "discardTitle": "Discard changes?",
+  "@discardTitle": {
+    "description": "Dialog: leaving the definition detail with unsaved changes"
+  },
+  "discardMessage": "The changes to this definition have not been saved.",
+  "@discardMessage": {
+    "description": "Dialog: message for discarding unsaved changes"
+  },
+  "actionDiscard": "Discard",
+  "@actionDiscard": {
+    "description": "Dialog: discard the unsaved changes"
+  },
+  "actionKeepEditing": "Keep editing",
+  "@actionKeepEditing": {
+    "description": "Dialog: stay in the definition detail"
+  },
+  "storeAsVariable": "Save as variable",
+  "@storeAsVariable": {
+    "description": "UC7: menu entry and title"
+  },
+  "copyFullValue": "Copy full value",
+  "@copyFullValue": {
+    "description": "Result menu: copy the result with all digits"
+  },
+  "storeAsInUse": "in use",
+  "@storeAsInUse": {
+    "description": "UC7: spoken state of a letter that already names a definition"
+  },
+  "snackSavedAs": "Saved “{name}”",
+  "@snackSavedAs": {
+    "description": "Snackbar: variable saved",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryFunctions": "Functions",
+  "@libraryFunctions": {
+    "description": "Library: functions tab"
+  },
+  "libraryVariables": "Variables",
+  "@libraryVariables": {
+    "description": "Library: variables tab"
+  },
+  "libraryNewFunction": "New function",
+  "@libraryNewFunction": {
+    "description": "Library: create a new function"
+  },
+  "storeAsAllInUse": "All names are in use. Picking one replaces it.",
+  "@storeAsAllInUse": {
+    "description": "Hint in the variable name picker when none of the 22 names is free"
+  },
+  "libraryNoFreeName": "All names are in use. Delete a definition first.",
+  "@libraryNoFreeName": {
+    "description": "Library: New function, but every allowed name is taken"
+  },
+  "libraryEmptyFunctions": "No functions defined yet.",
+  "@libraryEmptyFunctions": {
+    "description": "Library: empty text for functions"
+  },
+  "libraryEmptyVariables": "No variables saved yet.",
+  "@libraryEmptyVariables": {
+    "description": "Library: empty text for variables"
+  },
+  "librarySettings": "Settings",
+  "@librarySettings": {
+    "description": "Library: gear semantics"
+  },
+  "libraryClose": "Close",
+  "@libraryClose": {
+    "description": "Library: close semantics"
+  },
+  "libraryBack": "Back",
+  "@libraryBack": {
+    "description": "Library: back semantics"
+  },
+  "libraryShow": "Show {name} in graph",
+  "@libraryShow": {
+    "description": "Library: show",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryHide": "Hide {name} from graph",
+  "@libraryHide": {
+    "description": "Library: hide",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "snackVarDeleted": "Deleted “{name}”",
+  "@snackVarDeleted": {
+    "description": "Snackbar: variable deleted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "snackFuncDeleted": "Deleted “{name}(x)”",
+  "@snackFuncDeleted": {
+    "description": "Snackbar: function deleted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storageProblemNotice": "Saved data could not be loaded and is left untouched. Changes are not kept.",
+  "@storageProblemNotice": {
+    "description": "Snackbar at launch: a stored file was unreadable or comes from a newer app version"
+  },
+  "storageIncompleteNotice": "Some saved entries could not be read and were left out. A copy of the file was kept.",
+  "@storageIncompleteNotice": {
+    "description": "Snackbar at launch: a stored file was loaded without some definitions or history entries that were damaged"
+  },
+  "storageWriteFailedNotice": "Changes could not be saved. They are lost when the app closes.",
+  "@storageWriteFailedNotice": {
+    "description": "Snackbar while the app runs: writing a stored file failed, for example because the storage is full"
+  },
+  "snackHistoryCleared": "History cleared",
+  "@snackHistoryCleared": {
+    "description": "Snackbar: history cleared"
+  },
+  "varUpdated": "Updated {when}",
+  "@varUpdated": {
+    "description": "Library: time of change",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "detailNewFunction": "New function",
+  "@detailNewFunction": {
+    "description": "Detail: title for a new function"
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Settings: title"
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Settings: appearance group"
+  },
+  "settingsNumbers": "Numbers",
+  "@settingsNumbers": {
+    "description": "Settings: numbers group"
+  },
+  "settingsCalc": "Calculation",
+  "@settingsCalc": {
+    "description": "Settings: calculation group"
+  },
+  "settingsInteraction": "Interaction",
+  "@settingsInteraction": {
+    "description": "Settings: interaction group"
+  },
+  "settingsData": "Data",
+  "@settingsData": {
+    "description": "Settings: data group"
+  },
+  "settingsInfo": "Info",
+  "@settingsInfo": {
+    "description": "Settings: info group"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Settings: theme system"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Settings: theme light"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Settings: theme dark"
+  },
+  "themeSystemDefault": "System default",
+  "@themeSystemDefault": {
+    "description": "First launch: follow the appearance of the system"
+  },
+  "appearanceChoiceMessage": "Choose how Vertex looks. You can change this later in the settings.",
+  "@appearanceChoiceMessage": {
+    "description": "First launch: text above the appearance options"
+  },
+  "actionContinue": "Continue",
+  "@actionContinue": {
+    "description": "First launch: confirm the chosen appearance"
+  },
+  "settingsFormat": "Format",
+  "@settingsFormat": {
+    "description": "Settings: number format"
+  },
+  "formatAuto": "Auto",
+  "@formatAuto": {
+    "description": "Settings: format Auto"
+  },
+  "formatFix": "Fix",
+  "@formatFix": {
+    "description": "Settings: format Fix"
+  },
+  "formatSci": "Sci",
+  "@formatSci": {
+    "description": "Settings: format Sci"
+  },
+  "formatEng": "Eng",
+  "@formatEng": {
+    "description": "Settings: format Eng"
+  },
+  "settingsDigits": "Digits",
+  "@settingsDigits": {
+    "description": "Settings: number of digits"
+  },
+  "settingsDigitsFix": "Decimal places",
+  "@settingsDigitsFix": {
+    "description": "Settings: number of digits in the format Fix"
+  },
+  "settingsDigitsSci": "Significant digits",
+  "@settingsDigitsSci": {
+    "description": "Settings: number of digits in the formats Sci and Eng"
+  },
+  "settingsDigitsHint": "Applies to Fix, Sci and Eng",
+  "@settingsDigitsHint": {
+    "description": "Settings: why the digits are disabled in the format Auto"
+  },
+  "settingsFractionsHint": "Applies to the format Auto",
+  "@settingsFractionsHint": {
+    "description": "Settings: why Prefer fractions is disabled in Fix, Sci and Eng"
+  },
+  "settingsBaseHint": "HEX, OCT and BIN results are only shown in the format Auto",
+  "@settingsBaseHint": {
+    "description": "Settings: a number system is active, but the format is not Auto"
+  },
+  "settingsSeparator": "Decimal separator",
+  "@settingsSeparator": {
+    "description": "Settings: decimal separator"
+  },
+  "baseNotInteger": "integers only",
+  "@baseNotInteger": {
+    "description": "Conversion: value is not an integer"
+  },
+  "baseTooLong": "too long",
+  "@baseTooLong": {
+    "description": "Conversion: binary representation too long"
+  },
+  "sepSystem": "System",
+  "@sepSystem": {
+    "description": "Settings: separator system"
+  },
+  "sepComma": "Comma",
+  "@sepComma": {
+    "description": "Settings: separator comma"
+  },
+  "sepPoint": "Point",
+  "@sepPoint": {
+    "description": "Settings: separator point"
+  },
+  "settingsGrouping": "Digit grouping",
+  "@settingsGrouping": {
+    "description": "Settings: grouping"
+  },
+  "settingsFractions": "Prefer fractions",
+  "@settingsFractions": {
+    "description": "Settings: fractions"
+  },
+  "settingsAngleStart": "Angle mode on launch",
+  "@settingsAngleStart": {
+    "description": "Settings: angle mode on launch"
+  },
+  "angleLast": "Last used",
+  "@angleLast": {
+    "description": "Settings: last used"
+  },
+  "settingsHaptics": "Haptic feedback",
+  "@settingsHaptics": {
+    "description": "Settings: haptics"
+  },
+  "settingsClearHistory": "Clear history",
+  "@settingsClearHistory": {
+    "description": "Settings: clear history"
+  },
+  "settingsResetAll": "Reset all data",
+  "@settingsResetAll": {
+    "description": "Settings: reset"
+  },
+  "resetTitle": "Reset all data?",
+  "@resetTitle": {
+    "description": "Dialog: reset title"
+  },
+  "resetMessage": "History, variables, functions and settings will be permanently deleted.",
+  "@resetMessage": {
+    "description": "Dialog: reset message"
+  },
+  "settingsAbout": "About Vertex",
+  "@settingsAbout": {
+    "description": "Settings: about"
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "About: version",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutLicenses": "Licenses",
+  "@aboutLicenses": {
+    "description": "About: licenses"
+  },
+  "aboutPrivacy": "Privacy",
+  "@aboutPrivacy": {
+    "description": "About: privacy"
+  },
+  "privacySummary": "Vertex does not collect personal data. There is no account, no advertising, no tracking and no analytics, and the app sends nothing to the developer or to third parties.",
+  "@privacySummary": {
+    "description": "Privacy: summary"
+  },
+  "privacyLocalTitle": "Data on your device",
+  "@privacyLocalTitle": {
+    "description": "Privacy: heading for local data"
+  },
+  "privacyLocalBody": "Vertex stores history, variables, functions and settings only on the device. They are deleted under Settings → Reset all data or when the app is uninstalled. Device backups, for example through {platform, select, apple{iCloud} other{Google}}, may include this data; the operating system controls that.",
+  "@privacyLocalBody": {
+    "description": "Privacy: local data",
+    "placeholders": {
+      "platform": {
+        "type": "String",
+        "description": "apple on iOS and macOS, otherwise google"
+      }
+    }
+  },
+  "privacyStoresTitle": "{platform, select, apple{App Store} other{Google Play}}",
+  "@privacyStoresTitle": {
+    "description": "Privacy: heading for stores",
+    "placeholders": {
+      "platform": {
+        "type": "String",
+        "description": "apple on iOS and macOS, otherwise google"
+      }
+    }
+  },
+  "privacyStoresBody": "{platform, select, apple{The App Store} other{Google Play}} is itself responsible for downloads and updates, and its privacy policy applies there. The developer only sees aggregated statistics there, such as download and crash counts.",
+  "@privacyStoresBody": {
+    "description": "Privacy: stores",
+    "placeholders": {
+      "platform": {
+        "type": "String",
+        "description": "apple on iOS and macOS, otherwise google"
+      }
+    }
+  },
+  "privacyContactTitle": "Contact",
+  "@privacyContactTitle": {
+    "description": "Privacy: heading for contact"
+  },
+  "privacyContactBody": "Responsible: Maximilian Saulich. Please send privacy questions to:",
+  "@privacyContactBody": {
+    "description": "Privacy: contact, followed by the email address"
+  },
+  "privacyEmailCopied": "Address copied",
+  "@privacyEmailCopied": {
+    "description": "Privacy: email address was copied"
+  },
+  "privacyUpdated": "Last updated: November 2026",
+  "@privacyUpdated": {
+    "description": "Privacy: date of this version"
+  },
+  "libraryDetail": "Open details of {name}",
+  "@libraryDetail": {
+    "description": "Library: open detail",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "graphAddFunction": "Add function",
+  "@graphAddFunction": {
+    "description": "Graph: add function"
+  },
+  "graphEmptyList": "No functions defined yet.",
+  "@graphEmptyList": {
+    "description": "Graph: empty function list"
+  },
+  "graphResetView": "Reset view",
+  "@graphResetView": {
+    "description": "Graph: reset view (⌂)"
+  },
+  "graphOptions": "Graph options",
+  "@graphOptions": {
+    "description": "Graph: options menu (⋯)"
+  },
+  "graphMenuGrid": "Grid",
+  "@graphMenuGrid": {
+    "description": "Graph: menu: toggle grid"
+  },
+  "graphMenuLabels": "Axis labels",
+  "@graphMenuLabels": {
+    "description": "Graph: menu: toggle axis labels"
+  },
+  "graphMenuRange": "Custom range…",
+  "@graphMenuRange": {
+    "description": "Graph: menu: custom range"
+  },
+  "graphTooMany": "At most 10 visible functions",
+  "@graphTooMany": {
+    "description": "Graph: hint: maximum reached"
+  },
+  "graphNotDefined": "Not defined in the visible range",
+  "@graphNotDefined": {
+    "description": "Graph: row hint: undefined"
+  },
+  "graphDuplicate": "Duplicate",
+  "@graphDuplicate": {
+    "description": "Graph: row menu: duplicate"
+  },
+  "graphEdit": "Edit",
+  "@graphEdit": {
+    "description": "Graph: row menu: edit"
+  },
+  "graphShow": "Show",
+  "@graphShow": {
+    "description": "Graph: row menu: show"
+  },
+  "graphHide": "Hide",
+  "@graphHide": {
+    "description": "Graph: row menu: hide"
+  },
+  "graphRangeTitle": "Custom range",
+  "@graphRangeTitle": {
+    "description": "Graph: custom range title"
+  },
+  "graphRangeXMin": "x min",
+  "@graphRangeXMin": {
+    "description": "Graph: range x minimum"
+  },
+  "graphRangeXMax": "x max",
+  "@graphRangeXMax": {
+    "description": "Graph: range x maximum"
+  },
+  "graphRangeYMin": "y min",
+  "@graphRangeYMin": {
+    "description": "Graph: range y minimum"
+  },
+  "graphRangeYMax": "y max",
+  "@graphRangeYMax": {
+    "description": "Graph: range y maximum"
+  },
+  "graphRangeInvalid": "Min must be less than max",
+  "@graphRangeInvalid": {
+    "description": "Graph: range invalid"
+  },
+  "graphRangeLimits": "Range is beyond the zoom limits",
+  "@graphRangeLimits": {
+    "description": "Custom range: the entered range is too large or too small for the zoom limits"
+  },
+  "poiZero": "Zero",
+  "@poiZero": {
+    "description": "POI: zero"
+  },
+  "poiMinimum": "Minimum",
+  "@poiMinimum": {
+    "description": "POI: minimum"
+  },
+  "poiMaximum": "Maximum",
+  "@poiMaximum": {
+    "description": "POI: maximum"
+  },
+  "poiIntersection": "Intersection with {other}",
+  "@poiIntersection": {
+    "description": "POI: intersection",
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "poiYIntercept": "y-intercept",
+  "@poiYIntercept": {
+    "description": "POI: intercept"
+  },
+  "pointCardCopy": "Copy",
+  "@pointCardCopy": {
+    "description": "Point card: copy"
+  },
+  "pointCardEnter": "Enter coordinates",
+  "@pointCardEnter": {
+    "description": "Point card: open the sheet to type x or y"
+  },
+  "pointSheetTitle": "Point on {name}",
+  "@pointSheetTitle": {
+    "description": "Point sheet: title with the function name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pointSheetHint": "Enter x or y. The other value follows from the curve.",
+  "@pointSheetHint": {
+    "description": "Point sheet: what the two fields do"
+  },
+  "pointSheetInvalid": "Enter a number.",
+  "@pointSheetInvalid": {
+    "description": "Point sheet: the active field holds no number"
+  },
+  "pointSheetNoY": "The curve does not reach this y near the visible range.",
+  "@pointSheetNoY": {
+    "description": "Point sheet: no x found for the entered y"
+  },
+  "pointCardInsert": "Insert into calculation",
+  "@pointCardInsert": {
+    "description": "Point card: insert"
+  },
+  "pointCardInsertX": "Insert x value",
+  "@pointCardInsertX": {
+    "description": "Point card: choose x"
+  },
+  "pointCardInsertY": "Insert y value",
+  "@pointCardInsertY": {
+    "description": "Point card: choose y"
+  },
+  "pointCardUndefined": "Not defined at x = {x}",
+  "@pointCardUndefined": {
+    "description": "Point card: undefined",
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "copiedToast": "Copied",
+  "@copiedToast": {
+    "description": "Toast: copied"
+  },
+  "graphFitAll": "Fit all functions",
+  "@graphFitAll": {
+    "description": "Graph: fit all"
+  },
+  "graphTable": "Table",
+  "@graphTable": {
+    "description": "Graph: table"
+  },
+  "tableTitle": "Table of values",
+  "@tableTitle": {
+    "description": "Table: title"
+  },
+  "tableStart": "Start",
+  "@tableStart": {
+    "description": "Table: start"
+  },
+  "tableStep": "Step",
+  "@tableStep": {
+    "description": "Table: step"
+  },
+  "tableEarlier": "↑ Earlier values",
+  "@tableEarlier": {
+    "description": "Table: earlier"
+  },
+  "tableStepZero": "Step must not be 0",
+  "@tableStepZero": {
+    "description": "Table of values: hint shown instead of the rows when the step is 0 or empty"
+  },
+  "cardGraph": "Graph ▸",
+  "@cardGraph": {
+    "description": "Function card: graph"
+  },
+  "cardTable": "Table",
+  "@cardTable": {
+    "description": "Function card: table"
+  },
+  "speechFraction": "fraction",
+  "@speechFraction": {
+    "description": "Speech label: speechFraction"
+  },
+  "speechPower": "power",
+  "@speechPower": {
+    "description": "Speech label: speechPower"
+  },
+  "speechCube": "cubed",
+  "@speechCube": {
+    "description": "Speech label: x³"
+  },
+  "speechToggleForm": "fraction or decimal",
+  "@speechToggleForm": {
+    "description": "Speech label: S⇔D"
+  },
+  "speechDefineFunc": "redefine {name}",
+  "@speechDefineFunc": {
+    "description": "Speech label: f(x) ≔",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "baseChipHint": "Tap: back to decimal",
+  "@baseChipHint": {
+    "description": "Number system chip: hint"
+  },
+  "speechSquare": "square",
+  "@speechSquare": {
+    "description": "Speech label: speechSquare"
+  },
+  "speechRoot": "square root",
+  "@speechRoot": {
+    "description": "Speech label: speechRoot"
+  },
+  "speechNthRoot": "nth root",
+  "@speechNthRoot": {
+    "description": "Speech label: speechNthRoot"
+  },
+  "speechAbs": "absolute value",
+  "@speechAbs": {
+    "description": "Speech label: speechAbs"
+  },
+  "speechInverse": "reciprocal",
+  "@speechInverse": {
+    "description": "Speech label: speechInverse"
+  },
+  "speechExpE": "e to the power of",
+  "@speechExpE": {
+    "description": "Speech label: speechExpE"
+  },
+  "speechExp10": "10 to the power of",
+  "@speechExp10": {
+    "description": "Speech label: speechExp10"
+  },
+  "speechSciExp": "times 10 to the",
+  "@speechSciExp": {
+    "description": "Speech label: speechSciExp"
+  },
+  "speechLParen": "open parenthesis",
+  "@speechLParen": {
+    "description": "Speech label: speechLParen"
+  },
+  "speechRParen": "close parenthesis",
+  "@speechRParen": {
+    "description": "Speech label: speechRParen"
+  },
+  "speechEquals": "equals",
+  "@speechEquals": {
+    "description": "Speech label: speechEquals"
+  },
+  "speechDone": "done",
+  "@speechDone": {
+    "description": "Speech label: speechDone"
+  },
+  "speechClear": "clear all",
+  "@speechClear": {
+    "description": "Speech label: speechClear"
+  },
+  "speechShift": "shift",
+  "@speechShift": {
+    "description": "Speech label: SHIFT key (second function)"
+  },
+  "speechWithShift": "{primary}, shift: {secondary}",
+  "@speechWithShift": {
+    "description": "Speech label: key with a second function",
+    "placeholders": {
+      "primary": {
+        "type": "String"
+      },
+      "secondary": {
+        "type": "String"
+      }
+    }
+  },
+  "speechAns": "last answer",
+  "@speechAns": {
+    "description": "Speech label: Ans key (last result)"
+  },
+  "speechRecall": "recall",
+  "@speechRecall": {
+    "description": "Speech label: RCL (recall a variable)"
+  },
+  "speechBackspace": "delete",
+  "@speechBackspace": {
+    "description": "Speech label: speechBackspace"
+  },
+  "speechLeft": "move cursor left",
+  "@speechLeft": {
+    "description": "Speech label: speechLeft"
+  },
+  "speechRight": "move cursor right",
+  "@speechRight": {
+    "description": "Speech label: speechRight"
+  },
+  "speechAssign": "define",
+  "@speechAssign": {
+    "description": "Speech label: speechAssign"
+  },
+  "speechDegree": "degrees",
+  "@speechDegree": {
+    "description": "Speech label: speechDegree"
+  },
+  "speechPercent": "percent",
+  "@speechPercent": {
+    "description": "Speech label: speechPercent"
+  },
+  "speechFactorial": "factorial",
+  "@speechFactorial": {
+    "description": "Speech label: speechFactorial"
+  },
+  "speechStore": "store",
+  "@speechStore": {
+    "description": "Speech label: speechStore"
+  },
+  "speechUndo": "undo",
+  "@speechUndo": {
+    "description": "Speech label: speechUndo"
+  },
+  "speechTabMore": "more",
+  "@speechTabMore": {
+    "description": "Speech label: speechTabMore"
+  },
+  "speechClose": "close",
+  "@speechClose": {
+    "description": "Speech label: speechClose"
+  },
+  "graphSumZeros": "zeros at {values}",
+  "@graphSumZeros": {
+    "description": "Graph summary: graphSumZeros",
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "graphSumZeroOne": "zero at {value}",
+  "@graphSumZeroOne": {
+    "description": "Graph summary: graphSumZeroOne",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "graphSumMin": "minimum at {value}",
+  "@graphSumMin": {
+    "description": "Graph summary: graphSumMin",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "graphSumMax": "maximum at {value}",
+  "@graphSumMax": {
+    "description": "Graph summary: graphSumMax",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "graphSumInter": "intersections with {other} at {values}",
+  "@graphSumInter": {
+    "description": "Graph summary: graphSumInter",
+    "placeholders": {
+      "other": {
+        "type": "String"
+      },
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "graphSumInterOne": "intersection with {other} at {value}",
+  "@graphSumInterOne": {
+    "description": "Graph summary: graphSumInterOne",
+    "placeholders": {
+      "other": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "graphSumY": "y-intercept at {value}",
+  "@graphSumY": {
+    "description": "Graph summary: graphSumY",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "graphSumAnd": "and",
+  "@graphSumAnd": {
+    "description": "Graph summary: graphSumAnd"
+  },
+  "graphSumNone": "No functions",
+  "@graphSumNone": {
+    "description": "Graph summary: graphSumNone"
+  },
+  "keypadTabStd": "Basic",
+  "@keypadTabStd": {
+    "description": "Deck tab: standard functions"
+  },
+  "keypadTabSys": "Bases",
+  "@keypadTabSys": {
+    "description": "Deck tab: number systems"
+  },
+  "speechTabStd": "basic",
+  "@speechTabStd": {
+    "description": "Speech label: speechTabStd"
+  },
+  "speechTabSys": "number systems",
+  "@speechTabSys": {
+    "description": "Speech label: speechTabSys"
+  },
+  "speechBase2": "binary",
+  "@speechBase2": {
+    "description": "Speech label: speechBase2"
+  },
+  "speechBase8": "octal",
+  "@speechBase8": {
+    "description": "Speech label: speechBase8"
+  },
+  "speechBase10": "decimal",
+  "@speechBase10": {
+    "description": "Speech label: speechBase10"
+  },
+  "speechBase16": "hexadecimal",
+  "@speechBase16": {
+    "description": "Speech label: speechBase16"
+  },
+  "constTitle": "Constants",
+  "@constTitle": {
+    "description": "Constants picker: title"
+  },
+  "historyTitle": "History",
+  "@historyTitle": {
+    "description": "History sheet: title"
+  },
+  "historyShow": "Show history",
+  "@historyShow": {
+    "description": "History: show"
+  },
+  "historyHide": "Hide history",
+  "@historyHide": {
+    "description": "History: hide"
+  },
+  "speechMixedFraction": "mixed fraction",
+  "@speechMixedFraction": {
+    "description": "Speech label: mixed fraction key"
+  },
+  "speechCloseAllParens": "close all enclosing parentheses",
+  "@speechCloseAllParens": {
+    "description": "Speech label: close all open parentheses"
+  },
+  "speechToggleSign": "change sign",
+  "@speechToggleSign": {
+    "description": "Speech label: change the sign (+/−)"
+  },
+  "speechEngineering": "toggle engineering notation",
+  "@speechEngineering": {
+    "description": "Speech label: toggle engineering notation of the result"
+  },
+  "mathConstTitle": "Mathematical constants",
+  "@mathConstTitle": {
+    "description": "Constants picker: title of the mathematical constants"
+  },
+  "mathConstPi": "Circle constant",
+  "@mathConstPi": {
+    "description": "Constants picker: name of π"
+  },
+  "mathConstE": "Euler’s number",
+  "@mathConstE": {
+    "description": "Constants picker: name of e"
+  },
+  "mathConstTau": "Full turn (2π)",
+  "@mathConstTau": {
+    "description": "Constants picker: name of τ"
+  },
+  "mathConstPhi": "Golden ratio",
+  "@mathConstPhi": {
+    "description": "Constants picker: name of φ"
+  },
+  "mathConstRoot": "Square root of {n}",
+  "@mathConstRoot": {
+    "description": "Constants picker: name of √n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mathConstLog": "Natural logarithm of {n}",
+  "@mathConstLog": {
+    "description": "Constants picker: name of ln n",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "speechRedoHint": "redo",
+  "@speechRedoHint": {
+    "description": "Speech label: long-press action of the undo key"
+  },
+  "speechEmptyInput": "input, empty",
+  "@speechEmptyInput": {
+    "description": "Speech label: the empty input row"
+  },
+  "pickerStoreTitle": "Store in",
+  "@pickerStoreTitle": {
+    "description": "Title of the letter picker in store mode (STO)"
+  },
+  "pickerRecallTitle": "Recall",
+  "@pickerRecallTitle": {
+    "description": "Title of the letter picker in insert mode (RCL)"
+  },
+  "speechLetterDefined": "{name}, defined",
+  "@speechLetterDefined": {
+    "description": "Speech label: a letter in the picker that already has a definition",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

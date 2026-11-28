@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App name in the launcher. Launcher search only looks at this name and
+     only matches the start of a word, so the name carries the word
+     "Calculator". The app is English only. Details: docs/store-listing.md -->
+<resources>
+    <string name="app_name">Vertex Calculator</string>
+</resources>

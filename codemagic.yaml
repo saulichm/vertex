@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://codemagic.io/codemagic-schema.json
+# Start the workflows manually in Codemagic. Setup: docs/releasing.md.
+
+# Shared blocks, referenced by the workflows below.
+definitions:
+  environment: &environment
+    # Keep in sync with .github/workflows/ci.yaml.
+    flutter: 3.47.6
+    # Pinned to an Xcode that ships the iOS 27 SDK, which App Store Connect
+    # requires from April 2027. Codemagic's `latest` lags behind a new major
+    # version, so raise this by hand.
+    xcode: 27.2
+    cocoapods: default
+  scripts:
+    - &get_dependencies
+      name: Get Flutter dependencies
+      script: |
+        set -e
+        flutter config --enable-swift-package-manager
+        flutter pub get
+    # Nothing is built or uploaded from a state that fails the checks.
+    - &analyze_and_test
+      name: Analyze and test
+      script: |
+        set -e
+        flutter analyze
+        flutter test
+        cd packages/vertex_math
+        dart pub get
+        dart analyze --fatal-infos
+        dart test
+    - &prepare_ios
+      name: Prepare native iOS dependencies
+      script: |
+        flutter build ios --release --config-only --no-codesign \
+          --build-number="$PROJECT_BUILD_NUMBER"
+    - &use_profiles
+      name: Apply signing to the Xcode project
+      script: xcode-project use-profiles
+    - &build_ipa
+      name: Build the signed IPA
+      script: |
+        flutter build ipa --release \
+          --build-number="$PROJECT_BUILD_NUMBER" \
+          --export-options-plist="$HOME/export_options.plist"
+  artifacts: &ipa_artifacts
+    - build/ios/ipa/*.ipa
+    - build/ios/archive/*.xcarchive
+    - /tmp/xcodebuild_logs/*.log
+
+workflows:
+  ios-adhoc:
+    name: iOS – ad hoc IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      <<: *environment
+      # Store the Apple Distribution certificate and the ad hoc profile in Codemagic.
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: de.saulich.vertex
+    scripts:
+      - *get_dependencies
+      - *analyze_and_test
+      - *prepare_ios
+      - *use_profiles
+      - *build_ipa
+    artifacts: *ipa_artifacts
+
+  ios-appstore:
+    name: iOS – App Store Connect
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      # Name of the API key in Codemagic. Setup: docs/releasing.md.
+      app_store_connect: Codemagic
+    environment:
+      <<: *environment
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: de.saulich.vertex
+    scripts:
+      - *get_dependencies
+      - *analyze_and_test
+      - *prepare_ios
+      - *use_profiles
+      - *build_ipa
+    artifacts: *ipa_artifacts
+    publishing:
+      # Only uploads the build. You start TestFlight review and submission
+      # yourself in App Store Connect.
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
+
+  # Starts the app in the iOS simulator through its real main(), checks that
+  # a calculation survives a restart, then drives the app and stores
+  # screenshots for the App Store (6.9-inch iPhone and 13-inch iPad). Needs
+  # no signing. If a step fails, the build fails.
+  ios-screenshots:
+    name: iOS – simulator test and store screenshots
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment: *environment
+    scripts:
+      - *get_dependencies
+      - name: Start-up test and walkthrough on iPhone and iPad
+        script: |
+          set -euo pipefail
+          # Simulator names change with every Xcode version, so search by
+          # pattern and take the newest matching device.
+          run() {
+            local label="$1" pattern="$2" udid
+            udid=$(xcrun simctl list devices available \
+              | grep -E "$pattern" | tail -1 \
+              | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}' || true)
+            if [ -z "$udid" ]; then
+              echo "No simulator found for the pattern '$pattern':"
+              xcrun simctl list devices available
+              exit 1
+            fi
+            xcrun simctl boot "$udid" || true
+            xcrun simctl bootstatus "$udid" -b
+            # The real main(): platform directory, saving and loading.
+            flutter test integration_test/persistence_test.dart -d "$udid"
+            SCREENSHOT_DIR="build/screenshots/$label" flutter drive \
+              --driver=test_driver/integration_test.dart \
+              --target=integration_test/store_screenshots_test.dart \
+              -d "$udid"
+            xcrun simctl shutdown "$udid"
+          }
+          run iphone-6.9 'iPhone [0-9]+ Pro Max \('
+          run ipad-13 'iPad Pro 13-inch'
+    artifacts:
+      - build/screenshots/**/*.png

@@ -1,0 +1,8 @@
+# Keeps the actions used by the workflows current. The workflows refer to
+# them by version tag; review these updates before merging.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

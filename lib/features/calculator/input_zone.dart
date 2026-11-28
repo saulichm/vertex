@@ -1,0 +1,139 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:vertex_math/vertex_math.dart' show MathError;
+
+import '../../design/colors.dart';
+import '../../design/motion.dart';
+import '../../design/tokens.dart';
+import '../../design/typography.dart';
+import '../../l10n/src/app_localizations.dart';
+import '../../math_editor/math_editor_view.dart';
+import '../../state/editor_events.dart';
+import '../../state/editor_notifier.dart';
+import '../../state/history.dart';
+import '../../state/preview.dart';
+import '../shared/error_messages.dart';
+import 'function_card.dart';
+import 'history_stream.dart';
+
+/// Shared display for input and confirmed calculation.
+/// The result only appears after = on a reserved second line.
+final class InputZone extends ConsumerWidget {
+  const InputZone({super.key, this.onTapInput});
+  final VoidCallback? onTapInput;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = VxColors.of(context);
+    final current = ref.watch(currentCalcProvider);
+    final empty = ref.watch(
+      calculatorEditorProvider.select((s) => s.root.isEmpty),
+    );
+    final preview = ref.watch(
+      livePreviewProvider.select(
+        (preview) => preview is PreviewResult ? const PreviewHidden() : preview,
+      ),
+    );
+    final error = ref.watch(commitErrorProvider);
+    final currentFunction =
+        current != null && empty && current.kind == HistoryKind.function;
+    final functionInput =
+        (current == null || !empty) &&
+            error == null &&
+            preview is PreviewFunction
+        ? preview.input
+        : null;
+    final hint = error != null
+        ? _ErrorBar(error: error)
+        : switch (preview) {
+            PreviewDefines(:final name, :final isFunction) => Text(
+              isFunction
+                  ? AppLocalizations.of(context).previewDefinesFunc(name)
+                  : AppLocalizations.of(context).previewDefinesVar(name),
+              style: VxType.label.copyWith(color: colors.text2),
+            ),
+            _ => const SizedBox.shrink(),
+          };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (current != null && empty)
+          const CurrentCalcDisplay()
+        else ...[
+          ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: VxTokens.displayLineMinHeight,
+            ),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: MathEditorView(
+                onTap: onTapInput,
+                rightAligned: true,
+                shrinkToFit: false,
+              ),
+            ),
+          ),
+          if (functionInput != null)
+            FunctionCard(body: functionInput, preview: true)
+          else
+            const SizedBox(height: VxTokens.displayLineMinHeight),
+        ],
+        // Error messages and definition hints do not change the display height.
+        if (functionInput == null && !currentFunction)
+          SizedBox(
+            height: 28,
+            child: Align(alignment: Alignment.centerLeft, child: hint),
+          ),
+      ],
+    );
+  }
+}
+
+/// Error message below the input (error color, 15 pt, concept 6.5).
+final class _ErrorBar extends StatelessWidget {
+  const _ErrorBar({required this.error});
+
+  final MathError error;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = VxColors.of(context);
+    final message = errorMessage(AppLocalizations.of(context), error);
+    // Live region: the message is read out when it appears.
+    final bar = Semantics(
+      container: true,
+      liveRegion: true,
+      label: message,
+      excludeSemantics: true,
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(
+          message,
+          style: const TextStyle(
+            fontFamily: VxType.fontFamily,
+            fontSize: 15,
+          ).copyWith(color: colors.error),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    );
+    if (VxMotion.reducedMotion(context)) return bar;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: VxMotion.base,
+      curve: VxMotion.appear,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        // The first frame is transparent; the message must still be
+        // announced.
+        alwaysIncludeSemantics: true,
+        child: Transform.translate(
+          offset: Offset(0, -4 * (1 - t)),
+          child: child,
+        ),
+      ),
+      child: bar,
+    );
+  }
+}

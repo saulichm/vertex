@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+# The jobs only read the repository.
+permissions:
+  contents: read
+
+# Cancel older runs of the same branch/PR.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned version: raise it here deliberately (lints, goldens).
+  FLUTTER_VERSION: 3.47.6
+
+jobs:
+  app:
+    name: App (analyze + test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  math:
+    name: vertex_math (analyze + test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/vertex_math
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: dart analyze --fatal-infos
+      - run: dart test
+
+  # Finds iOS build breaks without starting a Codemagic build. Nothing is
+  # signed. macOS runners are free for public repositories only.
+  ios:
+    name: iOS (build without signing)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # As in codemagic.yaml.
+      - run: flutter config --enable-swift-package-manager
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+
+  android:
+    name: Android (debug build and release AAB)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --debug
+      # Only checks that the AAB build runs through. The key is valid for this
+      # run; the result is not published.
+      - name: Create a throwaway key
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/ci.jks" \
+            -storepass ci-only -keypass ci-only -alias ci \
+            -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Vertex CI"
+          cat > android/key.properties <<EOF
+          storeFile=$RUNNER_TEMP/ci.jks
+          storePassword=ci-only
+          keyAlias=ci
+          keyPassword=ci-only
+          EOF
+      - run: flutter build appbundle --release

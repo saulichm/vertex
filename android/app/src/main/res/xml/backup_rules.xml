@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup up to Android 11, same content as
+     data_extraction_rules.xml. -->
+<full-backup-content>
+    <include domain="file" path="settings.json" />
+    <include domain="file" path="workspace.json" />
+    <include domain="file" path="history.json" />
+</full-backup-content>
