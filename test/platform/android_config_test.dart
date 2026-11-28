@@ -111,6 +111,29 @@ void main() {
   });
 
   group('release signing', () {
+    // The passwords need not sit inside the checkout: the build also
+    // looks in a folder `secrets` next to the repository, and so do the
+    // script and the release notes.
+    test(
+      'the key settings are found in android/ or next to the repository',
+      () {
+        final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+        expect(gradle, contains('rootProject.file("key.properties")'));
+        expect(
+          gradle,
+          contains('rootProject.file("../../secrets/key.properties")'),
+        );
+        expect(
+          File('scripts/install_android.sh').readAsStringSync(),
+          contains('../secrets/key.properties'),
+        );
+        expect(
+          File('docs/releasing.md').readAsStringSync(),
+          contains('`secrets/key.properties`'),
+        );
+      },
+    );
+
     // The behavior itself only shows in a Gradle build; this keeps the
     // switch name in the build file, the script and the release notes together.
     const property = 'allowDebugSigning';

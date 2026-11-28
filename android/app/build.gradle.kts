@@ -6,7 +6,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Release signing from android/key.properties (not in the repo):
+// Release signing from key.properties (not in the repo). The file is read
+// from android/ or, so that the passwords need not sit inside the
+// checkout, from a folder `secrets` next to the repository:
 //   storeFile=/path/to/upload-keystore.jks   (relative: to android/app)
 //   storePassword=…
 //   keyAlias=upload
@@ -16,8 +18,11 @@ plugins {
 //   ORG_GRADLE_PROJECT_allowDebugSigning=true flutter build apk --release
 // (scripts/install_android.sh sets it). A release AAB always needs the real
 // key: it is only meant for the Play Store, which rejects the debug key.
-val keystorePropertiesFile = rootProject.file("key.properties")
-val hasReleaseKey = keystorePropertiesFile.exists()
+val keystorePropertiesFile = listOf(
+    rootProject.file("key.properties"),
+    rootProject.file("../../secrets/key.properties"),
+).firstOrNull { it.isFile } ?: rootProject.file("key.properties")
+val hasReleaseKey = keystorePropertiesFile.isFile
 val keystoreProperties = Properties().apply {
     if (hasReleaseKey) {
         keystorePropertiesFile.inputStream().use { load(it) }
@@ -28,7 +33,7 @@ if (hasReleaseKey) {
         .filter { keystoreProperties.getProperty(it).isNullOrBlank() }
     if (missing.isNotEmpty()) {
         throw GradleException(
-            "android/key.properties is incomplete, missing: " +
+            "$keystorePropertiesFile is incomplete, missing: " +
                 missing.joinToString(", ") +
                 ". Setup: docs/releasing.md.",
         )
@@ -36,7 +41,7 @@ if (hasReleaseKey) {
     val keystore = file(keystoreProperties.getProperty("storeFile"))
     if (!keystore.isFile) {
         throw GradleException(
-            "android/key.properties: storeFile not found: $keystore " +
+            "$keystorePropertiesFile: storeFile not found: $keystore " +
                 "(relative paths start at android/app).",
         )
     }
@@ -51,13 +56,13 @@ gradle.taskGraph.whenReady {
     val names = allTasks.filter { it.project == project }.map { it.name }
     if ("signReleaseBundle" in names || "packageReleaseBundle" in names) {
         throw GradleException(
-            "A release AAB needs a real key, but android/key.properties is missing. " +
+            "A release AAB needs a real key, but key.properties is missing. " +
                 "Setup: docs/releasing.md.",
         )
     }
     if ("packageRelease" in names && !allowDebugSigning) {
         throw GradleException(
-            "A release APK needs a real key, but android/key.properties is missing. " +
+            "A release APK needs a real key, but key.properties is missing. " +
                 "For local testing only, sign with the debug key: set " +
                 "ORG_GRADLE_PROJECT_allowDebugSigning=true or use " +
                 "scripts/install_android.sh. Setup: docs/releasing.md.",

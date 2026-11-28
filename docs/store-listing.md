@@ -159,7 +159,7 @@ help before you rely on them.
 
 **Before**
 
-1. Create the upload keystore and `android/key.properties` (see
+1. Create the upload keystore and `key.properties` (see
    [releasing.md](releasing.md)). Keep a backup of the keystore outside the
    repository and enrol in Play App Signing.
 2. Raise the build number for every upload: the part after `+` in `version`

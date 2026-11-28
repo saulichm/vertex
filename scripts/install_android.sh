@@ -75,10 +75,11 @@ echo "Device: $ANDROID_SERIAL"
 
 # --- Build ---
 echo "Building $MODE APK …"
-# Without android/key.properties a release APK is only built when the debug
+# Without a key.properties a release APK is only built when the debug
 # key is allowed explicitly. That is fine for a device on the desk.
-if [ "$MODE" = "release" ] && [ ! -f android/key.properties ]; then
-  echo "No android/key.properties: signing with the debug key (local test only)."
+if [ "$MODE" = "release" ] && [ ! -f android/key.properties ] &&
+  [ ! -f ../secrets/key.properties ]; then
+  echo "No key.properties: signing with the debug key (local test only)."
   export ORG_GRADLE_PROJECT_allowDebugSigning=true
 fi
 flutter build apk "--$MODE"

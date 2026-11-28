@@ -5,9 +5,12 @@ run the app yourself; for that see the [README](../README.md).
 
 ## Android
 
-Release builds need a real key. Create a keystore and
-`android/key.properties`. Do not commit either; both are listed in
-`android/.gitignore`. Keep the keystore safe:
+Release builds need a real key. Create a keystore and a file
+`key.properties`. The build reads it from `android/key.properties` or, so
+that the passwords need not sit inside the checkout, from
+`secrets/key.properties` in a folder next to the repository. Do not commit
+either file; inside the repository both are listed in `android/.gitignore`.
+Keep the keystore safe:
 
 ```properties
 storeFile=/path/to/upload-keystore.jks
@@ -26,7 +29,7 @@ flutter build appbundle --release  # AAB for the Play Store
 The AAB build needs the Android SDK `cmdline-tools`; `flutter doctor` shows
 whether they are missing.
 
-Without `android/key.properties` both builds stop with an error message. To
+Without a `key.properties` both builds stop with an error message. To
 try a release APK on your own device you can allow the debug key explicitly.
 Never publish such an APK, because it cannot be updated to the store version:
 
@@ -37,7 +40,7 @@ ORG_GRADLE_PROJECT_allowDebugSigning=true flutter build apk --release
 The same applies to `flutter run --release`. A release AAB always needs the
 real key, since the Play Store rejects the debug key.
 `scripts/install_android.sh` allows the debug key itself when there is no
-`android/key.properties`.
+`key.properties`.
 
 ## iOS with Codemagic
 
