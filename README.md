@@ -34,7 +34,8 @@
 - **Android** (8.0 or later): download the APK from the
   [latest release](https://github.com/saulichm/vertex/releases/latest).
   Google Play follows.
-- **iOS** (16 or later): the App Store release is in preparation.
+- **iOS** (16 or later): get it from the
+  [App Store](https://apps.apple.com/app/vertex-calc/id6834937009).
 
 You can also build the app from source.
 
