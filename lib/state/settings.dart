@@ -112,6 +112,10 @@ final class SettingsNotifier extends Notifier<Settings> {
     state = state.copyWith(seenTips: {...state.seenTips, tip});
   }
 
+  /// Remembers that the store was asked for its rating dialog at [time].
+  void markReviewAsked(DateTime time) =>
+      state = state.copyWith(reviewAskedAt: time);
+
   /// Resets all settings to defaults.
   void reset() => state = const Settings();
 }

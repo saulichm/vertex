@@ -13,6 +13,7 @@ import '../keypad/mounted_keypads.dart';
 import '../l10n/src/app_localizations.dart';
 import '../math_render/math_view.dart';
 import '../state/persistence.dart';
+import '../state/review_prompt.dart';
 import '../state/settings.dart';
 import 'app_shell.dart';
 
@@ -107,6 +108,8 @@ class _VertexAppState extends ConsumerState<VertexApp>
       settingsProvider.select((s) => s.haptics),
       (_, enabled) => VxHaptics.enabled = enabled,
     );
+    // Keeps the rating request running (App Store build only).
+    ref.watch(reviewPromptProvider);
     return MaterialApp(
       navigatorKey: _navigatorKey,
       // The iOS simulator can only run debug builds, and that is where

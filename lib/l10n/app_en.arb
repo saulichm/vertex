@@ -647,7 +647,7 @@
       }
     }
   },
-  "privacyStoresBody": "{platform, select, apple{The App Store} other{Google Play}} is itself responsible for downloads and updates, and its privacy policy applies there. The developer only sees aggregated statistics there, such as download and crash counts.",
+  "privacyStoresBody": "{platform, select, apple{The App Store} other{Google Play}} is itself responsible for downloads, updates and ratings, and its privacy policy applies there. The developer only sees aggregated statistics there, such as download and crash counts.",
   "@privacyStoresBody": {
     "description": "Privacy: stores",
     "placeholders": {
@@ -669,7 +669,7 @@
   "@privacyEmailCopied": {
     "description": "Privacy: email address was copied"
   },
-  "privacyUpdated": "Last updated: November 2026",
+  "privacyUpdated": "Last updated: December 2026",
   "@privacyUpdated": {
     "description": "Privacy: date of this version"
   },

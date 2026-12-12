@@ -65,6 +65,7 @@ final class Settings {
     this.haptics = true,
     this.graph = const GraphPrefs(),
     this.seenTips = const {},
+    this.reviewAskedAt,
   });
 
   final ThemePreference theme;
@@ -88,6 +89,10 @@ final class Settings {
   final GraphPrefs graph;
   final Set<String> seenTips;
 
+  /// When the store was last asked to show its rating dialog (`null` =
+  /// never). The store decides whether the dialog really appears.
+  final DateTime? reviewAskedAt;
+
   Settings copyWith({
     ThemePreference? theme,
     bool? appearanceChosen,
@@ -102,6 +107,7 @@ final class Settings {
     bool? haptics,
     GraphPrefs? graph,
     Set<String>? seenTips,
+    DateTime? reviewAskedAt,
   }) => Settings(
     theme: theme ?? this.theme,
     appearanceChosen: appearanceChosen ?? this.appearanceChosen,
@@ -116,6 +122,7 @@ final class Settings {
     haptics: haptics ?? this.haptics,
     graph: graph ?? this.graph,
     seenTips: seenTips ?? this.seenTips,
+    reviewAskedAt: reviewAskedAt ?? this.reviewAskedAt,
   );
 
   @override
@@ -134,7 +141,8 @@ final class Settings {
       other.haptics == haptics &&
       other.graph == graph &&
       other.seenTips.length == seenTips.length &&
-      other.seenTips.containsAll(seenTips);
+      other.seenTips.containsAll(seenTips) &&
+      other.reviewAskedAt == reviewAskedAt;
 
   @override
   int get hashCode => Object.hash(
@@ -151,6 +159,7 @@ final class Settings {
     haptics,
     graph,
     Object.hashAllUnordered(seenTips),
+    reviewAskedAt,
   );
 }
 

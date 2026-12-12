@@ -458,7 +458,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'apple': 'The App Store',
       'other': 'Google Play',
     });
-    return '$_temp0 is itself responsible for downloads and updates, and its privacy policy applies there. The developer only sees aggregated statistics there, such as download and crash counts.';
+    return '$_temp0 is itself responsible for downloads, updates and ratings, and its privacy policy applies there. The developer only sees aggregated statistics there, such as download and crash counts.';
   }
 
   @override
@@ -472,7 +472,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyEmailCopied => 'Address copied';
 
   @override
-  String get privacyUpdated => 'Last updated: November 2026';
+  String get privacyUpdated => 'Last updated: December 2026';
 
   @override
   String libraryDetail(String name) {

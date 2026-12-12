@@ -38,6 +38,7 @@ abstract final class Codecs {
       'viewport': _viewportToJson(settings.graph.lastViewport),
     },
     'seenTips': settings.seenTips.toList(),
+    'reviewAskedAt': settings.reviewAskedAt?.toUtc().toIso8601String(),
   };
 
   /// Decodes settings (`const Settings()` for an empty root).
@@ -68,6 +69,7 @@ abstract final class Codecs {
       haptics: _asBool(map['haptics']) ?? fallback.haptics,
       graph: _graphFromJson(map['graph']),
       seenTips: _seenTipsFromJson(map['seenTips']),
+      reviewAskedAt: _optionalDateFromJson(map['reviewAskedAt']),
     );
   }
 
@@ -368,6 +370,10 @@ Set<String> _seenTipsFromJson(Object? json) {
 }
 
 /// Decodes a point in time (now if damaged).
+/// A stored point in time, `null` if missing or unreadable.
+DateTime? _optionalDateFromJson(Object? json) =>
+    json is String ? DateTime.tryParse(json) : null;
+
 DateTime _dateFromJson(Object? json) =>
     json is String ? DateTime.tryParse(json) ?? DateTime.now() : DateTime.now();
 

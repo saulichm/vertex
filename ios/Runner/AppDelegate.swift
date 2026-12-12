@@ -1,5 +1,6 @@
 import CoreSpotlight
 import Flutter
+import StoreKit
 import UIKit
 import UniformTypeIdentifiers
 
@@ -37,5 +38,31 @@ import UniformTypeIdentifiers
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    registerStoreReviewChannel(engineBridge.applicationRegistrar.messenger())
+  }
+
+  /// Lets the app ask for the rating dialog of the App Store
+  /// (`lib/design/store_review.dart`). The system decides whether the
+  /// dialog appears; the app learns nothing about the rating.
+  private func registerStoreReviewChannel(_ messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(
+      name: "de.saulich.vertex/store_review",
+      binaryMessenger: messenger
+    )
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "requestReview" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      Task { @MainActor in
+        let scene = UIApplication.shared.connectedScenes
+          .compactMap { $0 as? UIWindowScene }
+          .first { $0.activationState == .foregroundActive }
+        if let scene {
+          AppStore.requestReview(in: scene)
+        }
+      }
+      result(nil)
+    }
   }
 }
