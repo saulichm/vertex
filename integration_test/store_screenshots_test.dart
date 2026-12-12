@@ -68,8 +68,24 @@ void main() {
         tester.element(find.byType(Scaffold).first),
       );
       final editor = container.read(calculatorEditorProvider.notifier);
+      final settings = container.read(settingsProvider.notifier);
+
+      // The store shows the dark theme first. The file names carry the
+      // order of the store, not the order of this walkthrough.
+      settings.setTheme(ThemePreference.dark);
+      await wait(tester);
+
+      /// The current screen once more in the light theme.
+      Future<void> lightShot(String name) async {
+        settings.setTheme(ThemePreference.light);
+        await wait(tester);
+        await shot(name);
+        settings.setTheme(ThemePreference.dark);
+        await wait(tester);
+      }
+
       // The one-time tip about the exponent should not cover an image.
-      container.read(settingsProvider.notifier).markTipSeen(TipIds.supExit);
+      settings.markTipSeen(TipIds.supExit);
 
       // Real taps: 12 + 3 = 15.
       for (final id in ['d1', 'd2', 'plus', 'd3', 'equals']) {
@@ -92,12 +108,13 @@ void main() {
         container.read(historyProvider).entries.last.result,
         RationalValue.fromInt(5),
       );
-      await shot('01-calculator');
+      await shot('01-calculator-dark');
+      await lightShot('07-calculator-light');
 
       // History with several calculations.
       await tester.tap(find.textContaining(l10n.historyShow));
       await wait(tester);
-      await shot('02-history');
+      await shot('05-history-dark');
       await tester.tap(find.byKey(const ValueKey('history:close')));
       await wait(tester);
 
@@ -105,12 +122,12 @@ void main() {
       editor.replaceInput(row('x^2-2'));
       await wait(tester, 1200);
       expect(find.byType(FunctionCard), findsOneWidget);
-      await shot('03-function');
+      await shot('03-function-dark');
       await tester.tap(find.byKey(const ValueKey('funcCard:table')));
       await wait(tester, 1000);
       // Row 0 is "earlier values", the value rows start at 1.
       expect(find.byKey(const ValueKey('tableRow:1')), findsOneWidget);
-      await shot('04-table');
+      await shot('04-table-dark');
       await tester.tap(find.byKey(const ValueKey('tableSheet:close')));
       await wait(tester);
       expect(find.byKey(const ValueKey('tableRow:1')), findsNothing);
@@ -148,18 +165,16 @@ void main() {
         final button = tester.getRect(find.bySemanticsLabel(label));
         expect(card.overlaps(button), isFalse, reason: label);
       }
-      await shot('05-graph');
+      await shot('02-graph-dark');
+      await lightShot('08-graph-light');
 
-      // Dark theme.
-      container.read(settingsProvider.notifier).setTheme(ThemePreference.dark);
-      await wait(tester);
-      await shot('06-graph-dark');
+      // Fractions as on paper.
       container.read(activeAreaProvider.notifier).showCalculator();
       editor.replaceInput(row('1/3+1/6'));
       await wait(tester, 150);
       editor.handleAction(const CommitAction());
       await wait(tester);
-      await shot('07-calculator-dark');
+      await shot('06-fractions-dark');
     });
   }
 }
