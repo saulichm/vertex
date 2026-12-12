@@ -12,7 +12,7 @@ void main() {
 
   group('codecs settings', () {
     test('round trip with all fields', () {
-      final settings = Settings(
+      const settings = Settings(
         theme: ThemePreference.dark,
         appearanceChosen: true,
         formatMode: NumberFormatMode.sci,
@@ -23,29 +23,12 @@ void main() {
         angleMode: AngleMode.rad,
         angleStart: AngleStartPref.deg,
         haptics: false,
-        graph: const GraphPrefs(showGrid: false, showLabels: false),
-        seenTips: const {'sup-exit'},
-        reviewAskedAt: DateTime.utc(2026, 12, 12, 9, 30),
+        graph: GraphPrefs(showGrid: false, showLabels: false),
+        seenTips: {'sup-exit'},
       );
       expect(
         Codecs.settingsFromJson(Codecs.settingsToJson(settings)),
         settings,
-      );
-    });
-
-    test('the time of the last rating request is optional', () {
-      expect(
-        Codecs.settingsFromJson(Codecs.settingsToJson(const Settings()))
-            .reviewAskedAt,
-        isNull,
-      );
-      expect(
-        Codecs.settingsFromJson({'reviewAskedAt': 'yesterday'}).reviewAskedAt,
-        isNull,
-      );
-      expect(
-        Codecs.settingsFromJson({'reviewAskedAt': 5}).reviewAskedAt,
-        isNull,
       );
     });
 

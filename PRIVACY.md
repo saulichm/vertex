@@ -8,12 +8,12 @@ Vertex stores history, variables, functions and settings only on the device. The
 
 ## App stores
 
-Google Play and the App Store are themselves responsible for downloads, updates and ratings, and their privacy policies apply there. The developer only sees aggregated statistics there, such as download and crash counts.
+Google Play and the App Store are themselves responsible for downloads and updates, and their privacy policies apply there. The developer only sees aggregated statistics there, such as download and crash counts.
 
 ## Contact
 
 Responsible: Maximilian Saulich. Please send privacy questions to: <dev.saulich@protonmail.com>
 
-Last updated: December 2026
+Last updated: November 2026
 
 See also: [Help and contact](SUPPORT.md)

@@ -1492,11 +1492,8 @@ final class Settings {
   final bool haptics;
   final GraphPrefs graph;                 // showGrid, showLabels, lastViewport
   final Set<String> seenTips;             // one-time tips
-  final DateTime? reviewAskedAt;          // last request for the store's rating dialog (null = never)
 }
 ```
-
-**Rating request.** The App Store build asks the system for the store's rating dialog (`state/review_prompt.dart`, `design/store_review.dart`): two seconds after a new history entry, once the history holds at least 10 entries from at least 3 different days, and at most every 120 days. The system decides whether the dialog appears; the app learns nothing about the rating. Other builds never ask.
 
 ### 11.4 Central UI components (app)
 
@@ -1703,11 +1700,11 @@ vertex/
 │   ├── keypad/                    (layout_spec.dart, vx_key.dart, vertex_keypad.dart, function_deck.dart, key_toolbar.dart, pickers.dart, letter_picker_state.dart, shift.dart, dispatch.dart, mounted_keypads.dart, hardware_keyboard.dart, speech.dart)
 │   ├── math_editor/               (math_editor_view.dart)
 │   ├── graph_render/              (grid.dart, grid_painter.dart, curves_painter.dart, overlay_painter.dart, graph_controller.dart, mini_graph.dart)
-│   ├── state/                     (settings.dart, workspace.dart, definitions.dart, history.dart, persistence.dart, key_action.dart, editor_notifier.dart, editor_events.dart, active_editors.dart, numeric_fields.dart, preview.dart, areas.dart, deck_page.dart, graph.dart, graph_bridge.dart, analysis.dart, failure_log.dart, review_prompt.dart)
+│   ├── state/                     (settings.dart, workspace.dart, definitions.dart, history.dart, persistence.dart, key_action.dart, editor_notifier.dart, editor_events.dart, active_editors.dart, numeric_fields.dart, preview.dart, areas.dart, deck_page.dart, graph.dart, graph_bridge.dart, analysis.dart, failure_log.dart)
 │   ├── data/                      (json_store.dart, repositories.dart, codecs.dart, migrations.dart, persistence.dart)
 │   ├── math_render/               (math_style.dart, layout.dart, painter.dart, hit_test.dart, math_view.dart)
 │   ├── model/                     (settings.dart, history.dart, viewport.dart)
-│   ├── design/                    (tokens.dart, colors.dart, typography.dart, theme.dart, motion.dart, haptics.dart, store_review.dart, text_scale.dart, breakpoints.dart, region.dart, widgets/)
+│   ├── design/                    (tokens.dart, colors.dart, typography.dart, theme.dart, motion.dart, haptics.dart, text_scale.dart, breakpoints.dart, region.dart, widgets/)
 │   └── l10n/                      (app_en.arb)
 ├── assets/fonts/                  (Inter variable, roman + italic)
 ├── assets/icon/                   (source of the app icon)

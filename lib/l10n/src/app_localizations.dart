@@ -823,7 +823,7 @@ abstract class AppLocalizations {
   /// Privacy: stores
   ///
   /// In en, this message translates to:
-  /// **'{platform, select, apple{The App Store} other{Google Play}} is itself responsible for downloads, updates and ratings, and its privacy policy applies there. The developer only sees aggregated statistics there, such as download and crash counts.'**
+  /// **'{platform, select, apple{The App Store} other{Google Play}} is itself responsible for downloads and updates, and its privacy policy applies there. The developer only sees aggregated statistics there, such as download and crash counts.'**
   String privacyStoresBody(String platform);
 
   /// Privacy: heading for contact
@@ -847,7 +847,7 @@ abstract class AppLocalizations {
   /// Privacy: date of this version
   ///
   /// In en, this message translates to:
-  /// **'Last updated: December 2026'**
+  /// **'Last updated: November 2026'**
   String get privacyUpdated;
 
   /// Library: open detail
